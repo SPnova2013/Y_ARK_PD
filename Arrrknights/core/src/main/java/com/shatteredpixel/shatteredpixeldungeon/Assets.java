@@ -28,6 +28,7 @@ public class Assets {
 		public static final String FIREBALL		= "effects/fireball.png";
 		public static final String SPECKS		= "effects/specks.png";
 		public static final String SPELL_ICONS	= "effects/spell_icons.png";
+		public static final String JUDGEMENT_CURTAIN	= "effects/judgement_curtain.png";
 	}
 
 	public static class Environment {
@@ -406,6 +407,7 @@ public class Assets {
 		public static final String S_CASTER    = "sprites/Sarkaz_Caster.png";
 		public static final String WARDS    = "sprites/wards.png";
 		public static final String VISION_WARDS    = "sprites/visionwards.png";
+		public static final String KARMIC_SPIRE = "sprites/karmic_spire.png";
 		public static final String GUARDIAN	= "sprites/guardian.png";
 		public static final String SCOUT	= "sprites/scout.png";
 		public static final String GUERRILLA_HERALD	= "sprites/guerrilla_herald.png";

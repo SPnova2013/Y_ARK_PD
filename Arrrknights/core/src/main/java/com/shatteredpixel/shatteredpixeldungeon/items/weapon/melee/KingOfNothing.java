@@ -66,7 +66,7 @@ public class KingOfNothing extends MeleeWeapon{
     }
 
     private void judge(Hero hero) {
-        //charge = 0;
+        charge = 0;
         updateQuickslot();
 
         final float baseAngle = Random.Float(360f);
@@ -85,7 +85,6 @@ public class KingOfNothing extends MeleeWeapon{
         };
         hero.sprite.parent.add(rays);
 
-        Sample.INSTANCE.play(Assets.Sounds.SKILL_SILVERSLASH);
         Invisibility.dispel();
     }
 
@@ -106,6 +105,7 @@ public class KingOfNothing extends MeleeWeapon{
 
         HashSet<Char> hitChars = new HashSet<>();
         HashSet<Integer> cells = new HashSet<>();
+        JudgementRays.DustBurst dust = new JudgementRays.DustBurst();
 
         for (int i = 0; i < JudgementRays.COUNT; i++) {
             double rad = Math.toRadians(baseAngle + i * 360f / JudgementRays.COUNT);
@@ -127,7 +127,11 @@ public class KingOfNothing extends MeleeWeapon{
                     continue;
                 }
                 if (Dungeon.level.solid[cell]) {
-                    break;
+                    continue;
+                }
+
+                if (Dungeon.level.heroFOV[cell]) {
+                    dust.emitCell(cell, cos, sin);
                 }
 
                 Char ch = Actor.findChar(cell);
@@ -142,9 +146,17 @@ public class KingOfNothing extends MeleeWeapon{
                 }
 
                 ch.damage(damage, hero);
-                ch.sprite.flash();
-                CellEmitter.center(cell).burst(PurpleParticle.BURST, 4);
+                if (Dungeon.level.heroFOV[cell]) {
+                    if (ch.sprite != null) {
+                        ch.sprite.flash();
+                    }
+                    CellEmitter.center(cell).burst(PurpleParticle.BURST, 4);
+                }
             }
+        }
+
+        if (dust.length > 0 && hero.sprite != null && hero.sprite.parent != null) {
+            hero.sprite.parent.add(dust);
         }
     }
 
