@@ -47,6 +47,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.ColorMath;
@@ -59,7 +60,10 @@ public class SewerLevel extends RegularLevel {
 		color1 = 0x48763c;
 		color2 = 0x59994a;
 	}
-
+	@Override
+	public void playLevelMusic() {
+		Music.INSTANCE.play(Assets.Music.GAME, true);
+	}
 	@Override
 	protected int standardRooms(boolean forceMax) {
 		if (forceMax) return 7;

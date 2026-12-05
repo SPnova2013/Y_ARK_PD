@@ -132,6 +132,7 @@ public class Assets {
 
 	public static class Music {
 		public static final String GAME		= "music/game.ogg";
+		public static final String GAME2_INTRO		= "music/game2_intro.ogg";
 		public static final String GAME2		= "music/game2.ogg";
 		public static final String GAME3		= "music/game3.ogg";
 		public static final String GAME4		= "music/game4.ogg";
@@ -141,15 +142,21 @@ public class Assets {
 		public static final String GAME6_SARGON1		= "music/game_sargon1.ogg";
 		public static final String GAME6_SARGON2		= "music/game_sargon2.ogg";
 		public static final String BOSS		= "music/boss.ogg";
-		public static final String BOSS2		= "music/boss2.ogg";
+		public static final String BOSS2_INTRO		= "music/boss2_intro.ogg";
+		public static final String BOSS2_PHASE1		= "music/boss2_phase1.ogg";
+		public static final String BOSS2_PHASE2		= "music/boss2_phase2.ogg";
 		public static final String BOSS3		= "music/boss3.ogg";
 		public static final String BOSS3_MUDROCKSP	= "music/mudrock.ogg";
 		public static final String BOSS4		= "music/boss4.ogg";
 		public static final String BOSS5		= "music/boss5.ogg";
+		public static final String BOSS_KAL_INTRO		= "music/boss_kalt_intro.ogg";
+		public static final String BOSS_KAL		= "music/boss_kalt.ogg";
 		public static final String BOSS6_SIESTA		= "music/boss_siesta1.ogg";
 		public static final String BOSS6_SIESTA2		= "music/boss_siesta2.ogg";
 		public static final String BOSS6_SARGON		= "music/boss_sargon1.ogg";
 		public static final String BOSS6_SARGON2		= "music/boss_sargon2.ogg";
+		public static final String BOSS6_IBERIA2_INTRO		= "music/boss_iberia2_intro.ogg";
+		public static final String BOSS6_IBERIA2		= "music/boss_iberia2.ogg";
 		public static final String SURFACE	= "music/surface.ogg";
 		public static final String THEME	= "music/theme.ogg";
 		public static final String RHODOS	= "music/rhodos.ogg";

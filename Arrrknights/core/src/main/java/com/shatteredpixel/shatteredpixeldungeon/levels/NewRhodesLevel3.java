@@ -11,6 +11,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
+import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -25,7 +26,10 @@ public class NewRhodesLevel3 extends Level {
 
         viewDistance = 34;
     }
-
+    @Override
+    public void playLevelMusic() {
+        Music.INSTANCE.play(Assets.Music.BOSS_KAL_INTRO, Assets.Music.BOSS_KAL);
+    }
     @Override
     public String tilesTex () {
         return Assets.Environment.TILSE_RHODES;
@@ -113,8 +117,7 @@ public class NewRhodesLevel3 extends Level {
 
     @Override
     protected void createItems () {
-        //   if (Dungeon.hero.belongings.getItem(Amulet.class) == null) GreenCat.spawn(this, exit);
-        //   SkinModel.spawn(this, 255);
+
         GreenCat.spawn(this, 162);
 
         if (Dungeon.QuestCatPoint == 1 && !NPC_PhantomShadow.Clear) {

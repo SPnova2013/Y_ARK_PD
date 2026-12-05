@@ -51,6 +51,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.BArray;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.utils.Bundlable;
@@ -70,6 +71,11 @@ public class NewPrisonBossLevel extends Level {
 		
 		//the player should be able to see all of Tengu's arena
 		viewDistance = 12;
+	}
+	@Override
+	public void playLevelMusic() {
+		if(state == State.FIGHT_PAUSE || state == State.FIGHT_ARENA) Music.INSTANCE.play(Assets.Music.BOSS2_PHASE2, true);
+		else Music.INSTANCE.play(Assets.Music.BOSS2_INTRO, Assets.Music.BOSS2_PHASE1);
 	}
 	
 	public enum State {
@@ -423,7 +429,7 @@ public class NewPrisonBossLevel extends Level {
 
 			case TRAP_MAZES: //for pre-0.8.1 saves
 			case FIGHT_PAUSE:
-				
+				Music.INSTANCE.queueLoop(Assets.Music.BOSS2_PHASE2);
 				Dungeon.hero.interrupt();
 				
 				clearEntities( pauseSafeArea );

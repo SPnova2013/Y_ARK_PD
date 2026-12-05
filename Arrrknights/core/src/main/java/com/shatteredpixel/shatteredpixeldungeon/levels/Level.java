@@ -107,6 +107,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.BArray;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundlable;
 import com.watabou.utils.Bundle;
@@ -374,7 +375,10 @@ public abstract class Level implements Bundlable {
 		}
 		createMobs();
 	}
-	
+
+	public void playLevelMusic(){
+		Music.INSTANCE.play(Assets.Music.GAME, true);
+	}
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 

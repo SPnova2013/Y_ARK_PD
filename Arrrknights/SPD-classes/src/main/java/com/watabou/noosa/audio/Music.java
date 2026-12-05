@@ -29,8 +29,11 @@ public enum Music {
 	INSTANCE;
 	
 	private com.badlogic.gdx.audio.Music player;
+	private com.badlogic.gdx.audio.Music nextPlayer;
 	
 	private String lastPlayed;
+	private String lastLoop;
+	private String queuedLoop;
 	private boolean looping;
 	
 	private boolean enabled = true;
@@ -38,13 +41,16 @@ public enum Music {
 	
 	public synchronized void play( String assetName, boolean looping ) {
 		
-		if (isPlaying() && lastPlayed != null && lastPlayed.equals( assetName )) {
+		if (isPlaying() && lastLoop == null && queuedLoop == null
+				&& lastPlayed != null && lastPlayed.equals( assetName )) {
 			return;
 		}
 		
 		stop();
 		
 		lastPlayed = assetName;
+		lastLoop = null;
+		queuedLoop = null;
 		this.looping = looping;
 
 		if (!enabled || assetName == null) {
@@ -62,9 +68,152 @@ public enum Music {
 		}
 		
 	}
+
+	// 先播一遍 introAsset（不循环），播完瞬间无缝切入已预加载的 loopAsset 并无限循环
+	public synchronized void play( String introAsset, String loopAsset ) {
+		if (introAsset == null || introAsset.equals( loopAsset )) {
+			play( loopAsset, true );
+			return;
+		}
+		if (loopAsset == null) {
+			play( introAsset, false );
+			return;
+		}
+
+		if (isPlaying() && introAsset.equals( lastPlayed ) && loopAsset.equals( lastLoop )) {
+			return;
+		}
+
+		stop();
+
+		lastPlayed = introAsset;
+		lastLoop = loopAsset;
+		queuedLoop = null;
+		this.looping = true;
+
+		if (!enabled) {
+			return;
+		}
+
+		try {
+			final com.badlogic.gdx.audio.Music introRef = Gdx.audio.newMusic(Gdx.files.internal(introAsset));
+			final com.badlogic.gdx.audio.Music loopRef = Gdx.audio.newMusic(Gdx.files.internal(loopAsset));
+
+			introRef.setLooping(false);
+			introRef.setVolume(volume);
+
+			loopRef.setLooping(true);
+			loopRef.setVolume(volume);
+
+			player = introRef;
+			nextPlayer = loopRef;
+
+			introRef.setOnCompletionListener(new com.badlogic.gdx.audio.Music.OnCompletionListener() {
+				@Override
+				public void onCompletion(com.badlogic.gdx.audio.Music music) {
+					synchronized (Music.this) {
+						if (player != introRef || nextPlayer != loopRef || !enabled) {
+							return;
+						}
+						introRef.dispose();
+						player = loopRef;
+						nextPlayer = null;
+						player.setVolume(volume);
+						if (queuedLoop != null) {
+							String next = queuedLoop;
+							queuedLoop = null;
+							attachNextLoop(next);
+						} else {
+							player.setLooping(true);
+						}
+						player.play();
+					}
+				}
+			});
+
+			introRef.play();
+		} catch (Exception e) {
+			Game.reportException(e);
+			stop();
+		}
+	}
+
+	// 不打断当前循环，等本轮播完后自然切入 nextLoopAsset 并无限循环（适合 Boss 进二阶段）
+	public synchronized void queueLoop( String nextLoopAsset ) {
+		if (nextLoopAsset == null) {
+			return;
+		}
+		if (isPlaying() && nextPlayer == null && queuedLoop == null
+				&& nextLoopAsset.equals( lastPlayed )) {
+			return;
+		}
+		if (nextLoopAsset.equals( queuedLoop )) {
+			return;
+		}
+		if (!enabled) {
+			lastPlayed = nextLoopAsset;
+			lastLoop = null;
+			queuedLoop = null;
+			looping = true;
+			return;
+		}
+		if (!isPlaying() || player == null) {
+			play( nextLoopAsset, true );
+			return;
+		}
+		// 如果当前还在播 intro（或已在等待切换），先排队，等第一循环播完后再接上
+		if (nextPlayer != null) {
+			queuedLoop = nextLoopAsset;
+			return;
+		}
+
+		attachNextLoop( nextLoopAsset );
+	}
+
+	private void attachNextLoop( final String nextLoopAsset ) {
+		try {
+			final com.badlogic.gdx.audio.Music currentRef = player;
+			final com.badlogic.gdx.audio.Music loopRef = Gdx.audio.newMusic(Gdx.files.internal(nextLoopAsset));
+
+			loopRef.setLooping(true);
+			loopRef.setVolume(volume);
+			nextPlayer = loopRef;
+
+			currentRef.setLooping(false);
+			currentRef.setOnCompletionListener(new com.badlogic.gdx.audio.Music.OnCompletionListener() {
+				@Override
+				public void onCompletion(com.badlogic.gdx.audio.Music music) {
+					synchronized (Music.this) {
+						if (player != currentRef || nextPlayer != loopRef || !enabled) {
+							return;
+						}
+						currentRef.dispose();
+						player = loopRef;
+						nextPlayer = null;
+						lastPlayed = nextLoopAsset;
+						lastLoop = null;
+						looping = true;
+						player.setVolume(volume);
+						if (queuedLoop != null) {
+							String next = queuedLoop;
+							queuedLoop = null;
+							attachNextLoop(next);
+						} else {
+							player.setLooping(true);
+						}
+						player.play();
+					}
+				}
+			});
+		} catch (Exception e) {
+			Game.reportException(e);
+		}
+	}
 	
 	public synchronized void mute() {
 		lastPlayed = null;
+		lastLoop = null;
+		queuedLoop = null;
 		stop();
 	}
 	
@@ -77,15 +226,22 @@ public enum Music {
 	public synchronized void resume() {
 		if (player != null) {
 			player.play();
-			player.setLooping(looping);
+			player.setLooping(nextPlayer == null && queuedLoop == null && looping);
 		}
 	}
 	
 	public synchronized void stop() {
+		queuedLoop = null;
 		if (player != null) {
+			player.setOnCompletionListener(null);
 			player.stop();
 			player.dispose();
 			player = null;
+		}
+		if (nextPlayer != null) {
+			nextPlayer.stop();
+			nextPlayer.dispose();
+			nextPlayer = null;
 		}
 	}
 	
@@ -93,6 +249,9 @@ public enum Music {
 		volume = value;
 		if (player != null) {
 			player.setVolume( value );
+		}
+		if (nextPlayer != null) {
+			nextPlayer.setVolume( value );
 		}
 	}
 	
@@ -106,7 +265,11 @@ public enum Music {
 			stop();
 		} else
 		if (!isPlaying() && value) {
-			play( lastPlayed, looping );
+			if (lastLoop != null) {
+				play( lastPlayed, lastLoop );
+			} else {
+				play( lastPlayed, looping );
+			}
 		}
 	}
 	
