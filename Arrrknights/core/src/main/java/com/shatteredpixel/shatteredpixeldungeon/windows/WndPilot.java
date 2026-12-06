@@ -28,7 +28,7 @@ public class WndPilot extends Window {
             titlebar.icon( new ItemSprite(ItemSpriteSheet.OBSIDIAN, null ));
             titlebar.label( Messages.get(this, "siesta_name"));
         }
-        if (Dungeon.DLC == Dungeon.SARGON) {
+        else if (Dungeon.DLC == Dungeon.SARGON) {
             titlebar.icon( new ItemSprite(ItemSpriteSheet.AMULET, null ));
             titlebar.label( Messages.get(this, "gavial_name"));
         }

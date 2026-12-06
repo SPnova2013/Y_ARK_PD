@@ -192,53 +192,6 @@ public class GameScene extends PixelScene {
 			return;
 		}
 
-//		else if (Dungeon.depth == 15)
-//		{
-//			if (Dungeon.hero.CharSkin== Hero.MUDROCK) 	Music.INSTANCE.play(Assets.Music.BOSS3_MUDROCKSP, true);
-//			else Music.INSTANCE.play(Assets.Music.BOSS3, true);
-//		}
-//		else if (Dungeon.depth == 20)
-//		{
-//			Music.INSTANCE.play(Assets.Music.BOSS4, true);
-//		}
-//		else if (Dungeon.depth == 25 || Dungeon.depth == 26)
-//		{
-//			Music.INSTANCE.play(Assets.Music.BOSS5, true);
-//		}
-//		else if (Dungeon.depth == 35)
-//		{
-//			if (Dungeon.extrastage_Gavial) Music.INSTANCE.play(Assets.Music.BOSS6_SARGON, true);
-//			else Music.INSTANCE.play(Assets.Music.BOSS6_SIESTA, true);
-//		}
-//		else if (Dungeon.depth == 40)
-//		{
-//			if (Dungeon.extrastage_Gavial) Music.INSTANCE.play(Assets.Music.BOSS6_SARGON2, true);
-//			else Music.INSTANCE.play(Assets.Music.BOSS6_SIESTA2, true);
-//		}
-//		else if (Dungeon.depth >= 11 && Dungeon.depth < 15)
-//		{
-//			Music.INSTANCE.play(Assets.Music.GAME3, true);
-//		}
-//		else if (Dungeon.depth >= 16 && Dungeon.depth < 20)
-//		{
-//			Music.INSTANCE.play(Assets.Music.GAME4, true);
-//		}
-//		else if (Dungeon.depth >= 21 && Dungeon.depth < 25)
-//		{
-//			Music.INSTANCE.play(Assets.Music.GAME5, true);
-//		}
-//		else if (Dungeon.depth >= 27 && Dungeon.depth < 31) {
-//			Music.INSTANCE.play(Assets.Music.RHODOS, true);
-//		}
-//		else if (Dungeon.depth >= 31 && Dungeon.depth < 35) {
-//			if (Dungeon.extrastage_Gavial) Music.INSTANCE.play(Assets.Music.GAME6_SARGON1, true);
-//			else Music.INSTANCE.play(Assets.Music.GAME6_SIESTA, true);
-//		}
-//		else if (Dungeon.depth >= 36 && Dungeon.depth < 40) {
-//			if (Dungeon.extrastage_Gavial) Music.INSTANCE.play(Assets.Music.GAME6_SARGON2, true);
-//			else Music.INSTANCE.play(Assets.Music.GAME6_SIESTA2, true);
-//		}
-
 		Dungeon.level.playLevelMusic();
 		SPDSettings.lastClass(Dungeon.hero.heroClass.ordinal());
 		

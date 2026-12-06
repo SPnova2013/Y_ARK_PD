@@ -39,6 +39,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -56,6 +57,10 @@ public class NewCityBossLevel extends Level {
 		color2 = 0xf2f2f2;
 	}
 
+	@Override
+	public void playLevelMusic() {
+		Music.INSTANCE.play(Assets.Music.BOSS4_INTRO, Assets.Music.BOSS4);
+	}
 	private static int WIDTH = 15;
 	private static int HEIGHT = 48;
 

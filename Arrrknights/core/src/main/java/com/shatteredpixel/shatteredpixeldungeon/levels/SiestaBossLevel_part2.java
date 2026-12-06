@@ -17,6 +17,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.SurfaceScene;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -29,6 +30,10 @@ public class SiestaBossLevel_part2 extends Level {
         color2 = 0xa68521;
     }
 
+    @Override
+    public void playLevelMusic() {
+        Music.INSTANCE.play(Assets.Music.BOSS6_SIESTA2_INTRO, Assets.Music.BOSS6_SIESTA2);
+    }
     @Override
     public String tilesTex() {
         return Assets.Environment.TILSE_SIESTA2;

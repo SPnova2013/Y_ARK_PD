@@ -62,7 +62,7 @@ public class SewerLevel extends RegularLevel {
 	}
 	@Override
 	public void playLevelMusic() {
-		Music.INSTANCE.play(Assets.Music.GAME, true);
+		Music.INSTANCE.play(Assets.Music.GAME_INTRO, Assets.Music.GAME);
 	}
 	@Override
 	protected int standardRooms(boolean forceMax) {

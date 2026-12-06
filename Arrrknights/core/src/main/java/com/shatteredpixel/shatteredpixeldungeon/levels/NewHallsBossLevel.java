@@ -44,6 +44,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
@@ -58,6 +59,10 @@ public class NewHallsBossLevel extends Level {
 		viewDistance = Math.min(4, viewDistance);
 	}
 
+	@Override
+	public void playLevelMusic() {
+		Music.INSTANCE.play(Assets.Music.BOSS5, true);
+	}
 	private static final int WIDTH = 32;
 	private static final int HEIGHT = 32;
 

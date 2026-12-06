@@ -35,6 +35,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.CustomTilemap;
 import com.watabou.noosa.Group;
 import com.watabou.noosa.Tilemap;
+import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -48,6 +49,10 @@ public class NewRhodesLevel2 extends Level {
         color2 = 0xa68521;
     }
 
+    @Override
+    public void playLevelMusic() {
+        Music.INSTANCE.play(Assets.Music.RHODOS_INTRO, Assets.Music.RHODOS);
+    }
     @Override
     public String tilesTex () {
         return Assets.Environment.TILSE_RHODES;

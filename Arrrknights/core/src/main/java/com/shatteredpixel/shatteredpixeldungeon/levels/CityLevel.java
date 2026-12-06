@@ -49,6 +49,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.WeakeningTrap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.PointF;
@@ -60,7 +61,11 @@ public class CityLevel extends RegularLevel {
 		color1 = 0x4b6636;
 		color2 = 0xf2f2f2;
 	}
-	
+
+	@Override
+	public void playLevelMusic() {
+		Music.INSTANCE.play(Assets.Music.GAME4_INTRO, Assets.Music.GAME4);
+	}
 	@Override
 	protected int standardRooms(boolean forceMax) {
 		if (forceMax) return 10;

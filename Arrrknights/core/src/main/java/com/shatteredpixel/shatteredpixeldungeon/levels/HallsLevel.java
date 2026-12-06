@@ -52,6 +52,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.glwrap.Blending;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.PointF;
 import com.watabou.utils.Random;
@@ -68,6 +69,10 @@ public class HallsLevel extends RegularLevel {
 		color2 = 0xa68521;
 	}
 
+	@Override
+	public void playLevelMusic() {
+		Music.INSTANCE.play(Assets.Music.GAME5, true);
+	}
 	@Override
 	protected ArrayList<Room> initRooms() {
 		ArrayList<Room> rooms = super.initRooms();

@@ -9,6 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Tomimi;
 import com.shatteredpixel.shatteredpixeldungeon.levels.painters.Painter;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -21,6 +22,10 @@ public class GavialBossLevel2 extends Level {
         color2 = 0xa68521;
     }
 
+    @Override
+    public void playLevelMusic() {
+        Music.INSTANCE.play(Assets.Music.BOSS6_SARGON2_INTRO, Assets.Music.BOSS6_SARGON2);
+    }
     @Override
     public String tilesTex() {
         return Assets.Environment.TILSE_SARGON;

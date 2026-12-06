@@ -41,6 +41,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.WeakeningTrap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.particles.Emitter;
 import com.watabou.noosa.particles.PixelParticle;
 import com.watabou.utils.PointF;
@@ -52,6 +53,10 @@ public class SiestaLevel_part1 extends RegularLevel {
         color2 = 0xf2f2f2;
     }
 
+    @Override
+    public void playLevelMusic() {
+        Music.INSTANCE.play(Assets.Music.GAME6_SIESTA_INTRO, Assets.Music.GAME6_SIESTA);
+    }
     @Override
     protected int standardRooms(boolean forceMax) {
         if (forceMax) return 7;

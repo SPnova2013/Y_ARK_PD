@@ -26,6 +26,7 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.traps.ToxicTrap;
 import com.shatteredpixel.shatteredpixeldungeon.levels.traps.WarpingTrap;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.watabou.noosa.Group;
+import com.watabou.noosa.audio.Music;
 import com.watabou.utils.Random;
 
 public class GavialLevel extends RegularLevel {
@@ -34,6 +35,11 @@ public class GavialLevel extends RegularLevel {
         color2 = 0xf2f2f2;
     }
 
+    @Override
+    public void playLevelMusic() {
+        if (Dungeon.depth >= 31 && Dungeon.depth < 35)Music.INSTANCE.play(Assets.Music.GAME6_SARGON1, true);
+        else Music.INSTANCE.play(Assets.Music.GAME6_SARGON2, true);
+    }
     @Override
     protected int standardRooms(boolean forceMax) {
         if (forceMax) return 10;
