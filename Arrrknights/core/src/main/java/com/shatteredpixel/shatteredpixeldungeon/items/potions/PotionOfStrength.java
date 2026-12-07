@@ -29,11 +29,11 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 public class PotionOfStrength extends Potion {
-
 	{
 		icon = ItemSpriteSheet.Icons.POTION_STRENGTH;
 
 		unique = true;
+		talentFactor = 2;
 	}
 	
 	@Override

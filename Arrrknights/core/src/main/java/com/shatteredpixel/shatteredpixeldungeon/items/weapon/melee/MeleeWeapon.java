@@ -25,7 +25,10 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArtifactRecharge;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GreaterHaste;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Recharging;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Regeneration;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -38,6 +41,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.MidoriAccessories;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfForce;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfMistress;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.SP.Badge;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector;
@@ -104,8 +108,8 @@ public class MeleeWeapon extends Weapon {
 	}
 	@Override
 	public String defaultAction() {
-		if (Dungeon.hero != null && (Dungeon.hero.heroClass == HeroClass.IRENE/*
-				|| Dungeon.hero.hasTalent(Talent.SWIFT_EQUIP)*/)){
+		if (Dungeon.hero != null && (Dungeon.hero.heroClass == HeroClass.IRENE
+				|| Dungeon.hero.hasTalent(Talent.SWIFT_EQUIP))){
 			return AC_ABILITY;
 		} else {
 			return super.defaultAction();
@@ -163,14 +167,14 @@ public class MeleeWeapon extends Weapon {
 			//a weapon swap can land between two charge ticks, so square the pool up first
 			Buff.affect(hero, Charger.class).rescaleOnSwap();
 			if (!isEquipped(hero)) {
-				/*if (hero.hasTalent(Talent.SWIFT_EQUIP)){
+				if (hero.hasTalent(Talent.SWIFT_EQUIP)){
 					if (hero.buff(Talent.SwiftEquipCooldown.class) == null
 							|| hero.buff(Talent.SwiftEquipCooldown.class).hasSecondUse()){
 						execute(hero, AC_EQUIP);
 					} else if (hero.heroClass == HeroClass.IRENE) {
 						GLog.w(Messages.get(this, "ability_need_equip"));
 					}
-				} else */if (hero.heroClass == HeroClass.IRENE) {
+				} else if (hero.heroClass == HeroClass.IRENE) {
 					GLog.w(Messages.get(this, "ability_need_equip"));
 				}
 			} else if (hero.heroClass != HeroClass.IRENE){
@@ -237,11 +241,46 @@ public class MeleeWeapon extends Weapon {
 			charger.charges--;
 			charger.partialCharge++;
 		}
+
+		if (hero.hasTalent(Talent.WILL_BARRIER) && hero.HP <= hero.HT / 2) {
+			Buff.affect(hero, Barrier.class).setShield(1 + 2 * hero.pointsInTalent(Talent.WILL_BARRIER));
+		}
+
+		if (hero.hasTalent(Talent.PRECISE_ASSAULT)) {
+			Buff.prolong(hero, Talent.PreciseAssaultTracker.class, 5f);
+		}
+		charger.lastAbilityWeapon = this;
+
 		updateQuickslot();
 	}
 
-	protected void afterAbilityUsed( Hero hero ){}
-	public static void onAbilityKill( Hero hero, Char killed ){}
+	protected void afterAbilityUsed( Hero hero ){
+		if (hero.hasTalent(Talent.PRINCIPLED_PRAGMATISM)){
+			Talent.VariedChargeTracker tracker = hero.buff(Talent.VariedChargeTracker.class);
+			if (tracker == null || tracker.weapon == getClass() || tracker.weapon == null){
+				Buff.affect(hero, Talent.VariedChargeTracker.class).weapon = getClass();
+			} else {
+				tracker.detach();
+				Charger charger = Buff.affect(hero, Charger.class);
+				charger.gainCharge(hero.pointsInTalent(Talent.PRINCIPLED_PRAGMATISM) / 6f);
+				ScrollOfRecharging.charge(hero);
+			}
+		}
+		if (hero.hasTalent(Talent.JUDGEMENT_ANNOUNCED)) {
+			Talent.CombinedLethalityAbilityTracker tracker = hero.buff(Talent.CombinedLethalityAbilityTracker.class);
+			if (tracker == null || tracker.weapon == this || tracker.weapon == null){
+				Buff.affect(hero, Talent.CombinedLethalityAbilityTracker.class, hero.cooldown()).weapon = this;
+			} else {
+				//we triggered the talent, so remove the tracker
+				tracker.detach();
+			}
+		}
+	}
+	public static void onAbilityKill( Hero hero, Char killed ){
+		if (hero.hasTalent(Talent.LETHAL_HASTE)){
+			Buff.affect(hero, GreaterHaste.class).set(2 + 2*hero.pointsInTalent(Talent.LETHAL_HASTE));
+		}
+	}
 	protected int baseChargeUse(Hero hero, Char target){
 		return 1; //abilities use 1 charge by default
 	}
@@ -294,6 +333,26 @@ public class MeleeWeapon extends Weapon {
 	public float wepCorrect(){
 		return 0;
 	}
+	@Override
+	public int buffedLvl() {
+		int lvl = super.buffedLvl();
+		if (Dungeon.hero != null && Dungeon.hero.hasTalent(Talent.TWIN_UPGRADES)) {
+			KindOfWeapon other = null;
+			if (this == Dungeon.hero.belongings.weapon) {
+				other = Dungeon.hero.belongings.secondWep;
+			} else if (this == Dungeon.hero.belongings.secondWep) {
+				other = Dungeon.hero.belongings.weapon;
+			}
+			if (other instanceof MeleeWeapon) {
+				int pts = Dungeon.hero.pointsInTalent(Talent.TWIN_UPGRADES);
+				if (this.tier <= ((MeleeWeapon) other).tier - (3 - pts)) {
+					lvl = Math.max(lvl, other.level());
+				}
+			}
+		}
+		return lvl;
+	}
+
 	@Override
 	public int damageRoll(Char owner) {
 		int damage = augment.damageFactor(super.damageRoll( owner ));
@@ -440,6 +499,7 @@ public class MeleeWeapon extends Weapon {
 
 		public int charges = 2;
 		public float partialCharge;
+		public MeleeWeapon lastAbilityWeapon = null;
 
 		//what kind of pool the charges in hand belong to
 		private boolean lastFixed = false;
@@ -479,8 +539,8 @@ public class MeleeWeapon extends Weapon {
 					partialCharge += chargeToGain;
 				}
 
-				int points = 0/*((Hero)target).pointsInTalent(Talent.WEAPON_RECHARGING)*/;
-				if (!held && (points > 0 && target.buff(Recharging.class) != null || target.buff(ArtifactRecharge.class) != null)){
+				int points = ((Hero)target).pointsInTalent(Talent.WEAPON_RECHARGING);
+				if (!held && points > 0 && (target.buff(Recharging.class) != null || target.buff(ArtifactRecharge.class) != null)){
 					//1 every 15 turns at +1, 10 turns at +2
 					partialCharge += 1/(20f - 5f*points);
 				}
@@ -522,11 +582,13 @@ public class MeleeWeapon extends Weapon {
 			}
 
 			//caps at level 19 with 8 or 10 charges
+			int cap;
 			if (Dungeon.hero.subClassSet.contains(HeroSubClass.INQUISITOR)){
-				return Math.min(10, 4 + (Dungeon.hero.lvl - 1) / 3);
+				cap = Math.min(10, 4 + (Dungeon.hero.lvl - 1) / 3);
 			} else {
-				return Math.min(8, 2 + (Dungeon.hero.lvl - 1) / 3);
+				cap = Math.min(8, 2 + (Dungeon.hero.lvl - 1) / 3);
 			}
+			return cap;
 		}
 
 		//the equipped weapon when it runs on one long recharge, otherwise null

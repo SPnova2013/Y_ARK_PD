@@ -32,6 +32,7 @@ public class PotionOfExperience extends Potion {
 		icon = ItemSpriteSheet.Icons.POTION_EXP;
 
 		bones = true;
+		talentFactor = 2;
 	}
 	
 	@Override

@@ -762,6 +762,18 @@ public class Hero extends Char {
             Buff.detach(this, ChenCombo.DoubleSwordBuff.class);
         }
 
+        if (buff(Talent.PreciseAssaultTracker.class) != null) {
+            int pts = pointsInTalent(Talent.PRECISE_ASSAULT);
+            Buff.detach(this, Talent.PreciseAssaultTracker.class);
+            if (pts == 1) {
+                accuracy *= 2f;
+            } else if (pts == 2) {
+                accuracy *= 5f;
+            } else if (pts >= 3) {
+                return INFINITE_ACCURACY;
+            }
+        }
+
         if (Dungeon.hero.hasTalent(Talent.DRAGONS_SWORD)) {
             float bouns = 1f;
             ChenCombo combo = buff(ChenCombo.class);
@@ -813,6 +825,11 @@ public class Hero extends Char {
 
         if (buff(StomeCharge.class) != null && hasTalent(Talent.GALEFORCE)) {
             evasion *= 1f + (0.1f * pointsInTalent(Talent.GALEFORCE));
+        }
+
+        if (buff(Talent.LiquidAgilEVATracker.class) != null) {
+            if (pointsInTalent(Talent.EMERGENCY_POTION) == 1) evasion *= 4f;
+            else if (pointsInTalent(Talent.EMERGENCY_POTION) == 2) evasion = INFINITE_EVASION;
         }
 
         if(hasTalent(Talent.SYMPHONY)){
@@ -1796,6 +1813,9 @@ public class Hero extends Char {
         if (!fullRest) {
             if (hasTalent(Talent.HOLD_FAST)) {
                 Buff.affect(this, HoldFast.class);
+            }
+            if (hasTalent(Talent.PATIENT_STRIKE)) {
+                Buff.affect(this, Talent.PatientStrikeTracker.class, 2f);
             }
             if (sprite != null) {
                 sprite.showStatus(CharSprite.DEFAULT, Messages.get(this, "wait"));

@@ -41,6 +41,7 @@ public class ElixirOfMight extends Elixir {
 		image = ItemSpriteSheet.ELIXIR_MIGHT;
 
 		unique = true;
+		talentFactor = 2;
 	}
 	
 	@Override

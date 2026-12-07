@@ -92,7 +92,7 @@ public class Potion extends Item {
 	public static final String AC_CHOOSE = "CHOOSE";
 
 	private static final float TIME_TO_DRINK = 1f;
-
+	protected float talentFactor = 1;
 	private static final HashMap<String, Integer> colors = new HashMap<String, Integer>() {
 		{
 			put("crimson",ItemSpriteSheet.POTION_CRIMSON);
@@ -314,6 +314,8 @@ public class Potion extends Item {
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );
 		
 		hero.sprite.operate( hero.pos );
+
+		Talent.onPotionUsed(curUser, talentFactor);
 	}
 	
 	@Override

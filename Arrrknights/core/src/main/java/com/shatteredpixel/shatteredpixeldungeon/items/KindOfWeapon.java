@@ -68,7 +68,19 @@ abstract public class KindOfWeapon extends EquipableItem {
 				GLog.n( Messages.get(KindOfWeapon.class, "equip_cursed") );
 			}
 			
-			hero.spendAndNext( TIME_TO_EQUIP );
+			if (hero.hasTalent(Talent.SWIFT_EQUIP)){
+				Talent.SwiftEquipCooldown cd = hero.buff(Talent.SwiftEquipCooldown.class);
+				if (cd == null){
+					Talent.SwiftEquipCooldown newCd = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(hero, Talent.SwiftEquipCooldown.class, 20f);
+					newCd.secondUse = hero.pointsInTalent(Talent.SWIFT_EQUIP) == 2;
+				} else if (cd.hasSecondUse()){
+					cd.secondUse = false;
+				} else {
+					hero.spendAndNext( TIME_TO_EQUIP );
+				}
+			} else {
+				hero.spendAndNext( TIME_TO_EQUIP );
+			}
 			return true;
 			
 		} else {

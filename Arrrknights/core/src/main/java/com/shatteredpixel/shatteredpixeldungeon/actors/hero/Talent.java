@@ -54,44 +54,33 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.WildMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Identification;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.SpellSprite;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.LeafParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.AnnihilationGear;
-import com.shatteredpixel.shatteredpixeldungeon.items.ArmorKit;
 import com.shatteredpixel.shatteredpixeldungeon.items.BrokenSeal;
-import com.shatteredpixel.shatteredpixeldungeon.items.DewVial;
-import com.shatteredpixel.shatteredpixeldungeon.items.Dewdrop;
-import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.MagicPaper;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.HornOfPlenty;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.SealOfLight;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Food;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirOfMight;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.elixirs.ElixirsOfIronSkin;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.PotionOfAdrenalineSurge;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.Ring;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.Scroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRecharging;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
-import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ScrollOfEnchantment;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.StoneOfIntuition;
-import com.shatteredpixel.shatteredpixeldungeon.items.testtool.Generators_Misc;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfBlastWave;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
-import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.FreshInspiration;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.GunWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WornShortsword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -103,9 +92,7 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
-import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
 import com.shatteredpixel.shatteredpixeldungeon.ui.IconButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.OptionSlider;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
@@ -299,7 +286,18 @@ public enum Talent {
 	//Midori T4		KeyAnimator
 	POTATO_AIM(368,4),INSPIRATION_FLASHBACK(374,4),
 	//Midori T4		Scholar
-	RECYCLE_RESEARCH(0,4),SUMMONING_SPIRIT(0,4),STUDY_STEADILY(0,4)
+	RECYCLE_RESEARCH(0,4),SUMMONING_SPIRIT(0,4),STUDY_STEADILY(0,4),
+
+	//Irene (Duelist) T1
+	INQUISITOR_MEAL(32), JUDGMENT_INTUITION(1), PATIENT_STRIKE(290), WILL_BARRIER(3),
+	//Irene (Duelist) T2
+	FOCUSED_MEAL(36), EMERGENCY_POTION(100), WEAPON_RECHARGING(37), LETHAL_HASTE(7), SWIFT_EQUIP(295),
+	//Irene (Duelist) T3
+	PRECISE_ASSAULT(296, 3), DEADLY_FOLLOWUP(98, 3),
+	//Irene T3 - INQUISITOR (Champion)
+	PRINCIPLED_PRAGMATISM(301, 3), TWIN_UPGRADES(16, 3), JUDGEMENT_ANNOUNCED(14, 3),
+	//Irene T3 - SAINT (Monk)
+	UNENCUMBERED_SPIRIT(105, 3), FLAME_CORE(111, 3), COMBINED_ENERGY(112, 3)
 	;
 
 
@@ -319,6 +317,166 @@ public enum Talent {
 	public static class BlazeBurstBuff extends CounterBuff{};
 	public static class ScoldingCooldown extends FlavourBuff{};
 	public static class MysteryShotTracker2 extends FlavourBuff{};
+
+	public static class InquisitorMealBuff extends Buff {
+		{
+			type = buffType.POSITIVE;
+		}
+		public int dmgBoost;
+		public int left;
+
+		public void set(int dmg, int hits){
+			dmgBoost = dmg;
+			left = hits;
+		}
+
+		@Override
+		public int icon() {
+			return BuffIndicator.WEAPON;
+		}
+
+		@Override
+		public String toString() {
+			return Messages.get(this, "name");
+		}
+
+		@Override
+		public String desc() {
+			return Messages.get(this, "desc", dmgBoost, left);
+		}
+
+		private static final String DMG_BOOST = "dmg_boost";
+		private static final String LEFT = "left";
+
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(DMG_BOOST, dmgBoost);
+			bundle.put(LEFT, left);
+		}
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			dmgBoost = bundle.getInt(DMG_BOOST);
+			left = bundle.getInt(LEFT);
+		}
+	}
+
+	public static class PatientStrikeTracker extends FlavourBuff {
+		{
+			type = buffType.POSITIVE;
+		}
+		@Override
+		public int icon() {
+			return BuffIndicator.WEAPON;
+		}
+		@Override
+		public String toString() {
+			return Messages.get(this, "name");
+		}
+		@Override
+		public String desc() {
+			return Messages.get(this, "desc", dispTurns());
+		}
+	}
+
+	public static class LiquidAgilEVATracker extends FlavourBuff {
+		{
+			//detaches after hero acts, not after mobs act
+			actPriority = HERO_PRIO+1;
+		}
+	}
+
+	public static class SwiftEquipCooldown extends FlavourBuff {
+		public boolean secondUse;
+
+		public boolean hasSecondUse(){
+			return secondUse;
+		}
+
+		@Override
+		public int icon() {
+			return BuffIndicator.COOL_TIME;
+		}
+
+		@Override
+		public String toString() {
+			return Messages.get(this, "name");
+		}
+
+		@Override
+		public String desc() {
+			return Messages.get(this, "desc", dispTurns());
+		}
+
+		private static final String SECOND_USE = "second_use";
+
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(SECOND_USE, secondUse);
+		}
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			secondUse = bundle.getBoolean(SECOND_USE);
+		}
+	}
+
+	public static class PreciseAssaultTracker extends FlavourBuff {
+		{
+			type = buffType.POSITIVE;
+		}
+		@Override
+		public int icon() {
+			return BuffIndicator.WEAPON;
+		}
+		@Override
+		public String toString() {
+			return Messages.get(this, "name");
+		}
+		@Override
+		public String desc() {
+			return Messages.get(this, "desc", dispTurns());
+		}
+	}
+	public static class VariedChargeTracker extends Buff{
+		public Class weapon;
+
+		private static final String WEAPON    = "weapon";
+		@Override
+		public void storeInBundle(Bundle bundle) {
+			super.storeInBundle(bundle);
+			bundle.put(WEAPON, weapon);
+		}
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			weapon = bundle.getClass(WEAPON);
+		}
+	}
+	public static class CombinedLethalityAbilityTracker extends FlavourBuff{
+		public MeleeWeapon weapon;
+	};
+	public static class DeadlyFollowupTracker extends FlavourBuff {
+		{
+			type = buffType.NEGATIVE;
+		}
+		@Override
+		public int icon() {
+			return BuffIndicator.MARK;
+		}
+		@Override
+		public String toString() {
+			return Messages.get(this, "name");
+		}
+		@Override
+		public String desc() {
+			return Messages.get(this, "desc", dispTurns());
+		}
+	}
 
 	public static class GALLOPbuff extends Buff{
 		{
@@ -477,6 +635,10 @@ public enum Talent {
 			if (hero.belongings.weapon != null) hero.belongings.weapon.identify();
 			if (hero.belongings.armor != null)  hero.belongings.armor.identify();
 		}
+		if (talent == JUDGMENT_INTUITION && hero.pointsInTalent(JUDGMENT_INTUITION) == 2){
+			if (hero.belongings.weapon instanceof MeleeWeapon) hero.belongings.weapon.identify();
+			if (hero.belongings.secondWep instanceof MeleeWeapon) hero.belongings.secondWep.identify();
+		}
 		if (talent == THIEFS_INTUITION && hero.pointsInTalent(THIEFS_INTUITION) == 2){
 			if (hero.belongings.ring != null) hero.belongings.ring.identify();
 			if (hero.belongings.misc instanceof Ring) hero.belongings.misc.identify();
@@ -514,7 +676,7 @@ public enum Talent {
 			}
 		}
 
-		if (talent == POLICE_SENSE && hero.pointsInTalent(POLICE_SENSE) == 2){
+		if (talent == POLICE_SENSE && (hero.pointsInTalent(POLICE_SENSE) == 2 || hero.pointsInTalent(JUDGMENT_INTUITION) == 2)){
 			for (Item item : Dungeon.hero.belongings){
 				if (item instanceof Weapon){
 					((Weapon) item).cursedKnown = true;
@@ -566,6 +728,16 @@ public enum Talent {
 		}
 		if(talent == TRUE_TO_LIFE){
 			GameScene.selectItem(ttlSelector, WndBag.Mode.TRUE_TO_LIFE, Messages.get(Dungeon.hero, "true_to_life"));
+		}
+		if (talent == UNENCUMBERED_SPIRIT && hero.pointsInTalent(talent) == 3){
+			Item toGive = new ClothArmor().identify();
+			if (!toGive.collect()){
+				Dungeon.level.drop(toGive, hero.pos).sprite.drop();
+			}
+			toGive = new WornShortsword().identify();//TODO 改掉
+			if (!toGive.collect()){
+				Dungeon.level.drop(toGive, hero.pos).sprite.drop();
+			}
 		}
 	}
 	public static class CachedRationsDropped extends CounterBuff{};
@@ -664,6 +836,17 @@ public enum Talent {
 				Badges.validateItemLevelAquired( toID.get(0) );
 			}
 		}
+		if (hero.hasTalent(INQUISITOR_MEAL)){
+			int pts = hero.pointsInTalent(INQUISITOR_MEAL);
+			// +1: 下2次攻击+2伤害, +2: 下3次攻击+3伤害
+			Buff.affect(hero, InquisitorMealBuff.class).set(1 + pts, 1 + pts);
+		}
+		if (hero.hasTalent(FOCUSED_MEAL)){
+			if (hero.heroClass == HeroClass.IRENE){
+				Buff.affect(hero, MeleeWeapon.Charger.class).gainCharge(0.5f * hero.pointsInTalent(FOCUSED_MEAL));
+				ScrollOfRecharging.charge(hero);
+			}
+		}
 	}
 
 	public static class WarriorFoodImmunity extends FlavourBuff{
@@ -699,9 +882,16 @@ public enum Talent {
 		if (item instanceof GunWeapon){
 			factor *= 1f + hero.pointsInTalent(GUN_WIKI) * 4;
 		}
+		if (item instanceof MeleeWeapon){
+			factor *= 1f + hero.pointsInTalent(JUDGMENT_INTUITION) * 2;
+		}
 		return factor;
 	}
-
+	public static void onPotionUsed( Hero hero, float factor){
+		if (hero.hasTalent(EMERGENCY_POTION)){
+			Buff.prolong(hero, LiquidAgilEVATracker.class, 1 + factor);
+		}
+	}
 	public static void onHealingPotionUsed( Hero hero ){
 		if (hero.hasTalent(RESTORED_WILLPOWER)){
 			BrokenSeal.WarriorShield shield = hero.buff(BrokenSeal.WarriorShield.class);
@@ -808,6 +998,9 @@ public enum Talent {
 		}
 		if (hero.pointsInTalent(GUN_WIKI) == 2){
 			if (item instanceof GunWeapon) item.identify();
+		}
+		if (hero.pointsInTalent(JUDGMENT_INTUITION) == 2 && item instanceof MeleeWeapon){
+			item.identify();
 		}
 	}
 
@@ -927,6 +1120,28 @@ public enum Talent {
 			}
 		}
 
+		InquisitorMealBuff strMeal = hero.buff(InquisitorMealBuff.class);
+		if (strMeal != null) {
+			dmg += strMeal.dmgBoost;
+			strMeal.left--;
+			if (strMeal.left <= 0) strMeal.detach();
+		}
+
+		if (hero.hasTalent(PATIENT_STRIKE) && hero.buff(PatientStrikeTracker.class) != null) {
+			int pts = hero.pointsInTalent(PATIENT_STRIKE);
+			dmg += Random.IntRange(pts, 1 + pts);
+			Buff.detach(hero, PatientStrikeTracker.class);
+		}
+
+		if (hero.hasTalent(DEADLY_FOLLOWUP)) {
+			if (hero.belongings.attackingWeapon() instanceof MissileWeapon) {
+				Buff.prolong(enemy, DeadlyFollowupTracker.class, 5f);
+			} else if (enemy.buff(DeadlyFollowupTracker.class) != null) {
+				dmg = Math.round(dmg * (1f + 0.1f * hero.pointsInTalent(DEADLY_FOLLOWUP)));
+				Buff.detach(enemy, DeadlyFollowupTracker.class);
+			}
+		}
+
 		return dmg;
 	}
 
@@ -975,6 +1190,9 @@ public enum Talent {
 			case MIDORI:
 				Collections.addAll(tierTalents,POWER_MEAL,GUN_WIKI,MECHANICAL_SIGHT,BAYONET,PREWAR);
 				break;
+			case IRENE:
+				Collections.addAll(tierTalents, INQUISITOR_MEAL, JUDGMENT_INTUITION, PATIENT_STRIKE, WILL_BARRIER, GENIUS);
+				break;
 		}
 		for (Talent talent : tierTalents){
 			talents.get(0).put(talent, 0);
@@ -1009,6 +1227,9 @@ public enum Talent {
 				break;
 			case MIDORI:
 				Collections.addAll(tierTalents,INSPIRATION_MEAL,BULLET_SUPPLY,FREE_FIRE,TRUE_TO_LIFE,HONED_ARTS);
+				break;
+			case IRENE:
+				Collections.addAll(tierTalents, FOCUSED_MEAL, EMERGENCY_POTION, WEAPON_RECHARGING, LETHAL_HASTE, SWIFT_EQUIP);
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1045,6 +1266,9 @@ public enum Talent {
 			case MIDORI:
 				Collections.addAll(tierTalents,PROFICIENCY,INSPIRATION);
 				break;
+			case IRENE:
+				Collections.addAll(tierTalents, PRECISE_ASSAULT, DEADLY_FOLLOWUP);
+				break;
 		}
 		for (Talent talent : tierTalents){
 			talents.get(2).put(talent, 0);
@@ -1079,6 +1303,9 @@ public enum Talent {
 				break;
 			case MIDORI:
 				Collections.addAll(tierTalents,DEVELOP_BONUS);
+				break;
+			case IRENE:
+				// 4层天赋留空，待后续按舟牢转职设计
 				break;
 		}
 		for (Talent talent : tierTalents){
@@ -1156,6 +1383,10 @@ public enum Talent {
 				Collections.addAll(tierTalents, SUPERB_ARTS,PIE_IN_THE_PAPER,PAPER_BULLET);
 			if(subClasses == HeroSubClass.SCHOLAR)
 				Collections.addAll(tierTalents, PERCIPIENT,ALIENATION,FREQUENT_USE);
+			if(subClasses == HeroSubClass.INQUISITOR)
+				Collections.addAll(tierTalents, PRINCIPLED_PRAGMATISM, TWIN_UPGRADES, JUDGEMENT_ANNOUNCED);
+			if(subClasses == HeroSubClass.SAINT)
+				Collections.addAll(tierTalents, UNENCUMBERED_SPIRIT, FLAME_CORE, COMBINED_ENERGY);
 		}
 		for (Talent talent : tierTalents){
 			talents.get(2).put(talent, 0);

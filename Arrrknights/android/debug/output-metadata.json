@@ -11,10 +11,11 @@
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 230613,
-      "versionName": "Y-0.4.5-EX9-230614-INDEV",
-      "outputFile": "Arrrknights-vY-0.4.5-EX9-230614-INDEV.apk"
+      "versionCode": 260529,
+      "versionName": "Y-0.4.5-EX9-260529-INDEV",
+      "outputFile": "Arrrknights-vY-0.4.5-EX9-260529-INDEV.apk"
     }
   ],
-  "elementType": "File"
+  "elementType": "File",
+  "minSdkVersionForDexing": 24
 }
