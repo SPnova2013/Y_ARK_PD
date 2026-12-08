@@ -584,7 +584,8 @@ public class Item implements Bundlable {
 	}
 	
 	public static void updateQuickslot() {
-			QuickSlotButton.refresh();
+		GameScene.updateItemDisplays = true;
+		QuickSlotButton.refresh();
 	}
 	
 	private static final String QUANTITY		= "quantity";

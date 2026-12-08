@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ArtifactRecharge;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.DebuffLevitate;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GreaterHaste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HandCannonMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
@@ -250,6 +251,9 @@ public class MeleeWeapon extends Weapon {
 
 		if (hero.hasTalent(Talent.PRECISE_ASSAULT)) {
 			Buff.prolong(hero, Talent.PreciseAssaultTracker.class, 5f);
+		}
+		if (hero.hasTalent(Talent.JUDGEMENT_FIRE)) {
+			Buff.prolong(target, DebuffLevitate.class, DebuffLevitate.DURATION);
 		}
 		charger.lastAbilityWeapon = this;
 		int targetId = target != null ? target.id() : -1;
@@ -557,7 +561,7 @@ public class MeleeWeapon extends Weapon {
 				partialCharge = 0;
 			}
 
-			if (ActionIndicator.action != this && Dungeon.hero.subClassSet.contains(HeroSubClass.INQUISITOR)) {
+			if (ActionIndicator.action == null && Dungeon.hero.subClassSet.contains(HeroSubClass.INQUISITOR)) {
 				ActionIndicator.setAction(this);
 			}
 
@@ -567,7 +571,7 @@ public class MeleeWeapon extends Weapon {
 
 		@Override
 		public void fx(boolean on) {
-			if (on && Dungeon.hero.subClassSet.contains(HeroSubClass.INQUISITOR)) {
+			if (on && ActionIndicator.action == null && Dungeon.hero.subClassSet.contains(HeroSubClass.INQUISITOR)) {
 				ActionIndicator.setAction(this);
 			}
 		}
@@ -754,19 +758,19 @@ public class MeleeWeapon extends Weapon {
 			} else {
 				ico = new ItemSprite(Dungeon.hero.belongings.secondWep);
 			}
-			ico.scale.set(PixelScene.align(0.51f));
-			ico.brightness(0.6f);
+			ico.scale.set(PixelScene.align(0.41f));
+			ico.brightness(0.5f);
 			return ico;
 		}
 
 		@Override
 		public int indicatorColor() {
-			return 0x5500BB;
+			return 0xAA55FF;
 		}
 
 		@Override
 		public void doAction() {
-			if (Dungeon.hero.subClassSet.contains((HeroSubClass.INQUISITOR))){
+			if (!Dungeon.hero.subClassSet.contains((HeroSubClass.INQUISITOR))){
 				return;
 			}
 
@@ -778,9 +782,12 @@ public class MeleeWeapon extends Weapon {
 			KindOfWeapon temp = Dungeon.hero.belongings.weapon;
 			Dungeon.hero.belongings.weapon = Dungeon.hero.belongings.secondWep;
 			Dungeon.hero.belongings.secondWep = temp;
+			rescaleOnSwap();
 
 			Dungeon.hero.sprite.operate(Dungeon.hero.pos);
 			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
+
+			Dungeon.quickslot.followWeapon( Dungeon.hero.belongings.secondWep, Dungeon.hero.belongings.weapon );
 
 			ActionIndicator.setAction(this);
 			Item.updateQuickslot();

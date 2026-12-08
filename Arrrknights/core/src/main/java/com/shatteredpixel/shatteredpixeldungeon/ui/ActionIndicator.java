@@ -139,6 +139,7 @@ public class ActionIndicator extends Tag {
 
 	public static void clearAction(){
 		clearAction(null);
+		SubActionIndicator.clearAction();
 	}
 
 	public static void clearAction(Action action){

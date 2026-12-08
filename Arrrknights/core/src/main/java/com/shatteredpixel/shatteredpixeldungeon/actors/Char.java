@@ -42,6 +42,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corrosion;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Corruption;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.DangerDanceBonus;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.DebuffLevitate;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Doom;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Dream;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.ExecutMode;
@@ -137,6 +138,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.ThermiteBlade
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Violin;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WarJournalist;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.Dart;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.darts.ShockingDart;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
@@ -405,6 +407,20 @@ public abstract class Char extends Actor {
 
 				if (h.hasTalent(Talent.ZANTETSUKEN)) {
 					if (Random.Int(10) < h.pointsInTalent(Talent.ZANTETSUKEN)) dr = 0;
+				}
+				if (h.hasTalent(Talent.JUDGEMENT_FIRE)) {
+					boolean isFlying = enemy.flying;
+					if(isFlying && h.pointsInTalent(Talent.JUDGEMENT_FIRE)==4){
+						dr = 0;
+					}else if(isFlying){
+						float factor = 0.5f - 0.1f * h.pointsInTalent(Talent.JUDGEMENT_FIRE);
+						dr *= factor;
+					}
+					else if (Random.Int(2) == 0){
+						float factor = 0.75f - 0.05f * h.pointsInTalent(Talent.JUDGEMENT_FIRE);
+						if (h.pointsInTalent(Talent.JUDGEMENT_FIRE) == 4) factor -= 0.05f;
+						dr *= factor;
+					}
 				}
 			}
 			PermanentArmorReduction par = enemy.buff(PermanentArmorReduction.class);
@@ -1146,7 +1162,11 @@ public abstract class Char extends Actor {
 				result *= 0.5f;
 			}
 		}
-		return result * RingOfElements.resist(this, effect);
+		float talentResisit = 1;
+		if(this == Dungeon.hero){
+			if(Dungeon.hero.hasTalent(Talent.ANTI_EVIL)) talentResisit = 1-0.1f*Dungeon.hero.pointsInTalent(Talent.ANTI_EVIL);
+		}
+		return result * RingOfElements.resist(this, effect) * talentResisit;
 	}
 	
 	protected final HashSet<Class> immunities = new HashSet<>();
@@ -1197,7 +1217,7 @@ public abstract class Char extends Actor {
 	public enum Property{
 		BOSS ( new HashSet<Class>( Arrays.asList(Grim.class, GrimTrap.class, ScrollOfRetribution.class, ScrollOfPsionicBlast.class, Oblivion.class)),
 				new HashSet<Class>( Arrays.asList(Corruption.class, StoneOfAggression.Aggression.class, Silence.class) )),
-		MINIBOSS ( new HashSet<Class>(),
+		MINIBOSS ( new HashSet<Class>(Arrays.asList(DebuffLevitate.class)),
 				new HashSet<Class>( Arrays.asList(Corruption.class, Silence.class) )),
 		UNDEAD,
 		DEMONIC,
@@ -1211,7 +1231,8 @@ public abstract class Char extends Actor {
 				new HashSet<Class>( Arrays.asList(Ooze.class))),
 		ELECTRIC ( new HashSet<Class>( Arrays.asList(WandOfLightning.class, StaffOfGreyy.class, Shocking.class, Potential.class, Electricity.class, ShockingDart.class, Elemental.ShockElemental.class )),
 				new HashSet<Class>()),
-		LARGE,
+		LARGE( new HashSet<Class>(Arrays.asList(DebuffLevitate.class)),
+				new HashSet<Class>()),
 		IMMOVABLE,
 		NO_KNOCKBACK,
 		// 명픽던 추가 요소

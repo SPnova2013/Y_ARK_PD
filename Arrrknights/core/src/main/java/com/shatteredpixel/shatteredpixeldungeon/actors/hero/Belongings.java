@@ -87,10 +87,10 @@ public class Belongings implements Iterable<Item> {
 					if (item instanceof Bag){
 						cap++;
 					}
-					if (Dungeon.hero != null && Dungeon.hero.belongings.secondWep != null){
-						//secondary weapons still occupy an inv. slot
-						cap--;
-					}
+				}
+				if (Dungeon.hero != null && Dungeon.hero.belongings.secondWep != null){
+					//secondary weapons still occupy an inv. slot
+					cap--;
 				}
 				return cap;
 			}
@@ -300,6 +300,10 @@ public class Belongings implements Iterable<Item> {
 		if (weapon != null) {
 			weapon.cursed = false;
 			weapon.activate( owner );
+		}
+		if (secondWep != null) {
+			secondWep.cursed = false;
+			secondWep.activate( owner );
 		}
 		
 		if (armor != null) {

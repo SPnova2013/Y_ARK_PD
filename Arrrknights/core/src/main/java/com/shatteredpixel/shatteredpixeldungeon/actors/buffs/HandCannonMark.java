@@ -1,18 +1,39 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.buffs;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gloompincer;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
+import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Blindweed;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Dreamfoil;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Sorrowmoss;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Starflower;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Stormvine;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.HeroIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.SubActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.noosa.Camera;
+import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
 public class HandCannonMark extends FlavourBuff implements ActionIndicator.Action {
@@ -25,18 +46,26 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
 
     public void set(int object){
         this.object = object;
+        SubActionIndicator.setAction(this);
     }
 
     @Override
     public boolean attachTo(Char target) {
-        ActionIndicator.setAction(this);
+        SubActionIndicator.setAction(this);
         return super.attachTo(target);
+    }
+
+    @Override
+    public void fx(boolean on) {
+        if (on) {
+            SubActionIndicator.setAction(this);
+        }
     }
 
     @Override
     public void detach() {
         super.detach();
-        ActionIndicator.clearAction(this);
+        SubActionIndicator.clearAction(this);
     }
 
     @Override
@@ -89,9 +118,6 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
         Hero hero = Dungeon.hero;
         if (hero == null) return;
 
-        SpiritBow bow = Reflection.newInstance(SpiritBow.class);
-        if(bow == null) return;
-
         Char ch = null;
         if(object != -1){
              ch = (Char) Actor.findById(object);
@@ -102,20 +128,72 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
                 float curDist = Dungeon.level.trueDistance(target.pos, c.pos);
                 if (c.invisible > 0) curDist += 1000;
                 Ballistica bolt = new Ballistica(target.pos, c.pos, Ballistica.PROJECTILE);
-                if (bolt.collisionPos == c.pos && curDist < closestDist && c != target){
+                if (bolt.collisionPos == c.pos && curDist < closestDist && c != target && c.alignment == Char.Alignment.ENEMY){
                     ch = c;
                     closestDist = curDist;
                 }
             }
             if (ch == null) return;
         }
-        SpiritBow.SpiritArrow arrow = bow.knockArrow();
-        if (arrow == null) return;
+        HandCannonBullet bullet = Reflection.newInstance(HandCannonBullet.class);
+        if (bullet == null) return;
 
-        int cell = QuickSlotButton.autoAim(ch, arrow);
+        int cell = QuickSlotButton.autoAim(ch, bullet);
         if (cell == -1) return;
 
-        arrow.cast(hero, cell);
+        bullet.cast(hero, cell);
         detach();
+    }
+
+    public static class HandCannonBullet extends MissileWeapon {
+        {
+            image = ItemSpriteSheet.SPIRIT_ARROW;
+
+            hitSound = Assets.Sounds.HIT_ARROW;
+
+            tier = 1;
+        }
+
+        @Override
+        public int damageRoll(Char owner) {
+            return 100;
+        }
+
+        @Override
+        public int proc(Char attacker, Char defender, int damage) {
+            GLog.h(defender.name());
+            return super.proc(attacker, defender, damage);
+        }
+
+        @Override
+        public float speedFactor(Char user) {
+            return 0f;
+        }
+
+        @Override
+        public float accuracyFactor(Char owner) {
+            return Char.INFINITE_ACCURACY;
+        }
+        @Override
+        protected void onThrow( int cell ) {
+            Char enemy = Actor.findChar( cell );
+            if (enemy == null || enemy == curUser) {
+                parent = null;
+                Splash.at( cell, 0xCC99FFFF, 1 );
+            } else {
+                if (!curUser.shoot( enemy, this )) {
+                    Splash.at(cell, 0xCC99FFFF, 1);
+                }
+            }
+        }
+
+        @Override
+        public void throwSound() {
+            Sample.INSTANCE.play( Assets.Sounds.ATK_SPIRITBOW, 1, Random.Float(0.87f, 1.15f) );
+        }
+        @Override
+        public void cast(final Hero user, final int dst) {
+            super.cast(user, dst);
+        }
     }
 }

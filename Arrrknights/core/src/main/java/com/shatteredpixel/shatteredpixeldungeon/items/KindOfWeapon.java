@@ -25,11 +25,19 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.MagicImmune;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroSubClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.utils.BArray;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
@@ -43,11 +51,48 @@ abstract public class KindOfWeapon extends EquipableItem {
 	
 	@Override
 	public boolean isEquipped( Hero hero ) {
-		return hero.belongings.weapon == this || hero.belongings.stashedWeapon == this;
+		return hero.belongings.weapon == this
+				|| hero.belongings.secondWep == this
+				|| hero.belongings.stashedWeapon == this;
 	}
 	
 	@Override
-	public boolean doEquip( Hero hero ) {
+	public boolean doEquip( final Hero hero ) {
+
+		if (hero.subClassSet.contains(HeroSubClass.INQUISITOR)
+				&& hero.belongings.weapon != null) {
+
+			if (hero.belongings.secondWep == null) {
+				// 副手空着时直接装备到副武器槽
+				return equipIntoSlot(hero, true);
+			}
+
+			// 主副手都已装备时，弹窗选择要替换哪一件
+			final KindOfWeapon primary = hero.belongings.weapon;
+			final KindOfWeapon secondary = hero.belongings.secondWep;
+			GameScene.show(new WndOptions(
+					Messages.get(KindOfWeapon.class, "unequip_title"),
+					Messages.get(KindOfWeapon.class, "unequip_message"),
+					Messages.titleCase(primary.toString()),
+					Messages.titleCase(secondary.toString())) {
+				@Override
+				protected void onSelect(int index) {
+					int slot = Dungeon.quickslot.getSlot(KindOfWeapon.this);
+					detachAll(hero.belongings.backpack);
+					KindOfWeapon toReplace = (index == 0) ? primary : secondary;
+					if (toReplace.doUnequip(hero, true, false)) {
+						equipIntoSlot(hero, index == 1);
+					} else {
+						collect(hero.belongings.backpack);
+					}
+					if (slot != -1) {
+						Dungeon.quickslot.setSlot(slot, KindOfWeapon.this);
+					}
+					updateQuickslot();
+				}
+			});
+			return false;
+		}
 
 		detachAll( hero.belongings.backpack );
 
@@ -58,29 +103,7 @@ abstract public class KindOfWeapon extends EquipableItem {
 			
 			hero.belongings.weapon = this;
 			Dungeon.quickslot.followWeapon( previous, this );
-			activate( hero );
-			Talent.onItemEquipped(hero, this);
-			updateQuickslot();
-			
-			cursedKnown = true;
-			if (cursed) {
-				equipCursed( hero );
-				GLog.n( Messages.get(KindOfWeapon.class, "equip_cursed") );
-			}
-			
-			if (hero.hasTalent(Talent.SWIFT_EQUIP)){
-				Talent.SwiftEquipCooldown cd = hero.buff(Talent.SwiftEquipCooldown.class);
-				if (cd == null){
-					Talent.SwiftEquipCooldown newCd = com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(hero, Talent.SwiftEquipCooldown.class, 20f);
-					newCd.secondUse = hero.pointsInTalent(Talent.SWIFT_EQUIP) == 2;
-				} else if (cd.hasSecondUse()){
-					cd.secondUse = false;
-				} else {
-					hero.spendAndNext( TIME_TO_EQUIP );
-				}
-			} else {
-				hero.spendAndNext( TIME_TO_EQUIP );
-			}
+			finishEquip( hero );
 			return true;
 			
 		} else {
@@ -90,15 +113,80 @@ abstract public class KindOfWeapon extends EquipableItem {
 		}
 	}
 
+	private boolean equipIntoSlot( Hero hero, boolean secondary ) {
+		detachAll( hero.belongings.backpack );
+		if (secondary) {
+			hero.belongings.secondWep = this;
+		} else {
+			KindOfWeapon previous = hero.belongings.weapon;
+			hero.belongings.weapon = this;
+			Dungeon.quickslot.followWeapon( previous, this );
+		}
+		finishEquip( hero );
+		return true;
+	}
+
+	private void finishEquip( Hero hero ) {
+		activate( hero );
+		Talent.onItemEquipped(hero, this);
+		updateQuickslot();
+
+		MeleeWeapon.Charger charger = hero.buff(MeleeWeapon.Charger.class);
+		if (charger != null && hero.subClassSet.contains(HeroSubClass.INQUISITOR)
+				&& (ActionIndicator.action == null || ActionIndicator.action == charger)) {
+			ActionIndicator.setAction(charger);
+		}
+		AttackIndicator.updateState();
+
+		cursedKnown = true;
+		if (cursed) {
+			equipCursed( hero );
+			GLog.n( Messages.get(KindOfWeapon.class, "equip_cursed") );
+		}
+
+		if (hero.hasTalent(Talent.SWIFT_EQUIP)){
+			Talent.SwiftEquipCooldown cd = hero.buff(Talent.SwiftEquipCooldown.class);
+			if (cd == null){
+				Talent.SwiftEquipCooldown newCd = Buff.affect(hero, Talent.SwiftEquipCooldown.class, 20f);
+				newCd.secondUse = hero.pointsInTalent(Talent.SWIFT_EQUIP) == 2;
+			} else if (cd.hasSecondUse()){
+				cd.secondUse = false;
+			} else {
+				hero.spendAndNext( TIME_TO_EQUIP );
+			}
+		} else {
+			hero.spendAndNext( TIME_TO_EQUIP );
+		}
+	}
+
 	@Override
 	public boolean doUnequip( Hero hero, boolean collect, boolean single ) {
-		if (super.doUnequip( hero, collect, single )) {
+		boolean wasSecondary = hero.belongings.secondWep == this;
+		if (wasSecondary) {
+			if (cursed && hero.buff(MagicImmune.class) == null) {
+				GLog.w(Messages.get(EquipableItem.class, "unequip_cursed"));
+				return false;
+			}
+			// 先释放副手槽，还原这 1 格背包容量，确保卸下后能正常放回背包
+			hero.belongings.secondWep = null;
+		}
 
-			hero.belongings.weapon = null;
+		if (super.doUnequip( hero, collect, single )) {
+			if (!wasSecondary && hero.belongings.weapon == this) {
+				hero.belongings.weapon = null;
+			}
+			MeleeWeapon.Charger charger = hero.buff(MeleeWeapon.Charger.class);
+			if (charger != null && hero.subClassSet.contains(HeroSubClass.INQUISITOR)
+					&& (ActionIndicator.action == null || ActionIndicator.action == charger)) {
+				ActionIndicator.setAction(charger);
+			}
+			AttackIndicator.updateState();
 			return true;
 
 		} else {
-
+			if (wasSecondary) {
+				hero.belongings.secondWep = this;
+			}
 			return false;
 
 		}

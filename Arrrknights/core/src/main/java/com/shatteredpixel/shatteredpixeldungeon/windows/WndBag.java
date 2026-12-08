@@ -283,6 +283,9 @@ public class WndBag extends WndTabbed {
 		if (container != Dungeon.hero.belongings.backpack){
 			placeItem(container);
 			count--; //don't count this one, as it's not actually inside of itself
+		} else if (stuff.secondWep != null) {
+			placeItem(stuff.secondWep);
+			count--; //secondWep occupies 1 slot visually and reduces backpack.capacity() by 1
 		}
 
 		// Items in the bag, except other containers (they have tags at the bottom)

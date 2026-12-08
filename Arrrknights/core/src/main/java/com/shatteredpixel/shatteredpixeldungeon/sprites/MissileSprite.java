@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HandCannonMark;
 import com.shatteredpixel.shatteredpixeldungeon.items.AnnihilationGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.Skill.SK1.Thoughts;
@@ -136,6 +137,7 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 		ANGULAR_SPEEDS.put(TerminationT.SpiritArrow.class,0);
 		ANGULAR_SPEEDS.put(AnnihilationGear.Spriteex.class,0);
 		ANGULAR_SPEEDS.put(ExplosiveSpear.class,       0);
+		ANGULAR_SPEEDS.put(HandCannonMark.HandCannonBullet.class,          0);
 	}
 
 	//TODO it might be nice to have a source and destination angle, to improve thrown weapon visuals
@@ -186,6 +188,9 @@ public class MissileSprite extends ItemSprite implements Tweener.Listener {
 				|| item instanceof ScorpioSprite.ScorpioShot
 				|| item instanceof WSprite.TenguShuriken){
 			speed *= 1.5f;
+		}
+		else if(item instanceof HandCannonMark.HandCannonBullet){
+			speed *= 3f;
 		}
 		if(item instanceof ROR_LesserWispSprite.WispShot){speed *= 3f;}
 		PosTweener tweener = new PosTweener( this, to, d.length() / speed );

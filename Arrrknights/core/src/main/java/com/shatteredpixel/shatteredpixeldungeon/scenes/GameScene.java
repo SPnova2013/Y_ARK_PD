@@ -59,6 +59,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.bags.ScrollHolder;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.VelvetPouch;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.Potion;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Journal;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
@@ -82,6 +83,7 @@ import com.shatteredpixel.shatteredpixeldungeon.tiles.RaisedTerrainTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.TerrainFeaturesTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.WallBlockingTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.SubActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.AttackIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Banner;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BusyIndicator;
@@ -182,6 +184,7 @@ public class GameScene extends PixelScene {
 	private AttackIndicator attack;
 	private LootIndicator loot;
 	private ActionIndicator action;
+	private SubActionIndicator subAction;
 	private ResumeIndicator resume;
 	
 	@Override
@@ -355,6 +358,10 @@ public class GameScene extends PixelScene {
 		action = new ActionIndicator();
 		action.camera = uiCamera;
 		add( action );
+
+		subAction = new SubActionIndicator();
+		subAction.camera = uiCamera;
+		add( subAction );
 
 		resume = new ResumeIndicator();
 		resume.camera = uiCamera;
@@ -663,11 +670,19 @@ public class GameScene extends PixelScene {
 
 	public static boolean tagDisappeared = false;
 	public static boolean updateTags = false;
-	
+	public static boolean updateItemDisplays = false;
 	@Override
 	public synchronized void update() {
 		if (Dungeon.hero == null || scene == null) {
 			return;
+		}
+		if (updateItemDisplays){
+			updateItemDisplays = false;
+			QuickSlotButton.refresh();
+			if (ActionIndicator.action instanceof MeleeWeapon.Charger) {
+				//Champion weapon swap uses items, needs refreshing whenever item displays are updated
+				ActionIndicator.refresh();
+			}
 		}
 
 		super.update();
@@ -718,6 +733,7 @@ public class GameScene extends PixelScene {
 			tagAttack = attack.active;
 			tagLoot = loot.visible;
 			tagAction = action.visible;
+			tagSubAction = subAction.visible;
 			tagResume = resume.visible;
 
 			layoutTags();
@@ -725,17 +741,20 @@ public class GameScene extends PixelScene {
 		} else if (tagAttack != attack.active ||
 				tagLoot != loot.visible ||
 				tagAction != action.visible ||
+				tagSubAction != subAction.visible ||
 				tagResume != resume.visible) {
 
 			//we only want to change the layout when new tags pop in, not when existing ones leave.
 			boolean tagAppearing = (attack.active && !tagAttack) ||
 									(loot.visible && !tagLoot) ||
 									(action.visible && !tagAction) ||
+									(subAction.visible && !tagSubAction) ||
 									(resume.visible && !tagResume);
 
 			tagAttack = attack.active;
 			tagLoot = loot.visible;
 			tagAction = action.visible;
+			tagSubAction = subAction.visible;
 			tagResume = resume.visible;
 
 			if (tagAppearing) layoutTags();
@@ -753,6 +772,7 @@ public class GameScene extends PixelScene {
 	private boolean tagAttack    = false;
 	private boolean tagLoot      = false;
 	private boolean tagAction    = false;
+	private boolean tagSubAction = false;
 	private boolean tagResume    = false;
 
 	public static void layoutTags() {
@@ -786,6 +806,12 @@ public class GameScene extends PixelScene {
 			scene.action.setPos( tagLeft, pos - scene.action.height() );
 			scene.action.flip(tagLeft == 0);
 			pos = scene.action.top();
+		}
+
+		if (scene.tagSubAction) {
+			scene.subAction.setPos( tagLeft, pos - scene.subAction.height() );
+			scene.subAction.flip(tagLeft == 0);
+			pos = scene.subAction.top();
 		}
 
 		if (scene.tagResume) {
