@@ -462,7 +462,8 @@ public enum Talent {
 		}
 	}
 	public static class CombinedLethalityAbilityTracker extends FlavourBuff{
-		public MeleeWeapon weapon;
+		//a MeleeWeapon instance for weapon abilities, or a Class key for abilities which have no weapon
+		public Object weapon;
 	};
 	public static class DeadlyFollowupTracker extends FlavourBuff {
 		{

@@ -88,6 +88,14 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	protected float shadowHeight    = 0.25f;
 	protected float shadowOffset    = 0.25f;
 
+	//DebuffLevitate lifts the sprite off the ground and adds a small shiver;
+	//the shadow is built before this offset, so it stays on the floor.
+	private boolean debuffLevitating = false;
+	private float levitateLift = 0f;
+	private float levitateJitterX = 0f;
+	private float levitateJitterY = 0f;
+	private boolean levitateOffsetApplied = false;
+
 	public enum State {
 		BURNING,
 		LEVITATING,
@@ -250,6 +258,11 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	
 	public void place( int cell ) {
 		point( worldToCamera( cell ) );
+	}
+
+	//called by DebuffLevitate.fx, so the visual lift only applies to the knock-up debuff
+	public void setDebuffLevitating( boolean on ) {
+		debuffLevitating = on;
 	}
 	
 	public void showStatus( int color, String text, Object... args ) {
@@ -830,7 +843,23 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		if (flashTime > 0 && (flashTime -= Game.elapsed) <= 0) {
 			resetColor();
 		}
-		
+
+		float targetLift = debuffLevitating && visible ? DungeonTilemap.SIZE * 0.25f : 0f;
+		if (levitateLift != targetLift) {
+			levitateLift += (targetLift - levitateLift) * Math.min(1f, Game.elapsed * 12f);
+			if (Math.abs(targetLift - levitateLift) < 0.1f) {
+				levitateLift = targetLift;
+			}
+		}
+		if (debuffLevitating) {
+			//a slow lissajous shiver, snapped to whole pixels so the sprite stays crisp
+			float t = Game.timeTotal * 36f;
+			levitateJitterX = Math.round((float)Math.cos(t));
+			levitateJitterY = Math.round((float)Math.sin(t * 1.27f));
+		} else if (levitateJitterX != 0f || levitateJitterY != 0f) {
+			levitateJitterX = levitateJitterY = 0f;
+		}
+
 		if (burning != null) {
 			burning.visible = visible;
 		}
@@ -987,6 +1016,12 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 				(width * (1f - shadowWidth)) / 2f,
 				(height * (1f - shadowHeight)) + shadowOffset);
 		Matrix.scale(shadowMatrix, shadowWidth, shadowHeight);
+
+		//lift and shiver only the sprite, leaving the prepared shadow where it is
+		levitateOffsetApplied = levitateLift != 0f || levitateJitterX != 0f || levitateJitterY != 0f;
+		if (levitateOffsetApplied) {
+			Matrix.translate(matrix, levitateJitterX, levitateJitterY - levitateLift);
+		}
 	}
 
 	@Override
@@ -1019,6 +1054,8 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 					0, 0, 0, aa * .6f);
 
 			script.drawQuad(buffer);
+		} else if (levitateOffsetApplied || debuffLevitating) {
+			updateMatrix();
 		}
 
 		super.draw();

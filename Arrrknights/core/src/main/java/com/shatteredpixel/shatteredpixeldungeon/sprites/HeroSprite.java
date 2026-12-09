@@ -49,6 +49,7 @@ public class HeroSprite extends CharSprite {
 	private Animation read;
 	private Animation BoD;
 	private Animation Gawain;
+	private Animation HandCannon;
 
 	public HeroSprite() {
 		super();
@@ -103,6 +104,7 @@ public class HeroSprite extends CharSprite {
 		specialAfterAttack.frames(attack.frames[attack.frames.length-1]);
 		BoD = specialAfterAttack.clone();
 		Gawain = attack.clone();
+		HandCannon = attack.clone();
 
 		if(Dungeon.hero.CharSkin == Hero.HINA) updateHinaSkin();//除此之外，还需要在镜像卷轴和虹卫秘卷处增加非典型皮肤的适配
 		if(Dungeon.hero.CharSkin == Hero.NEURO) updateNeuroSkin();

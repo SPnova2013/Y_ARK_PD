@@ -262,10 +262,33 @@ public class MeleeWeapon extends Weapon {
 	}
 
 	protected void afterAbilityUsed( Hero hero ){
+		afterAbilityUsed(hero, this, false);
+	}
+
+	//a non-weapon action (the hand cannon follow-up) can be treated as a duelist ability.
+	//it shares the talent bookkeeping but must not spend weapon charges or refresh the mark.
+	public static void beforeSpecialAbilityUsed( Hero hero, Char target ){
+		if (hero.hasTalent(Talent.WILL_BARRIER) && hero.HP <= hero.HT / 2) {
+			Buff.affect(hero, Barrier.class).setShield(1 + 2 * hero.pointsInTalent(Talent.WILL_BARRIER));
+		}
+		if (hero.hasTalent(Talent.JUDGEMENT_FIRE) && target != null) {
+			Buff.prolong(target, DebuffLevitate.class, DebuffLevitate.DURATION);
+		}
+	}
+
+	public static void afterSpecialAbilityUsed( Hero hero, Object abilityKey ){
+		afterAbilityUsed(hero, abilityKey, true);
+	}
+
+	private static void afterAbilityUsed( Hero hero, Object abilityKey, boolean grantPreciseAssault ){
+		if (grantPreciseAssault && hero.hasTalent(Talent.PRECISE_ASSAULT)) {
+			Buff.prolong(hero, Talent.PreciseAssaultTracker.class, 5f);
+		}
 		if (hero.hasTalent(Talent.PRINCIPLED_PRAGMATISM)){
+			Class<?> abilityClass = abilityKey instanceof Class ? (Class<?>)abilityKey : abilityKey.getClass();
 			Talent.VariedChargeTracker tracker = hero.buff(Talent.VariedChargeTracker.class);
-			if (tracker == null || tracker.weapon == getClass() || tracker.weapon == null){
-				Buff.affect(hero, Talent.VariedChargeTracker.class).weapon = getClass();
+			if (tracker == null || tracker.weapon == abilityClass || tracker.weapon == null){
+				Buff.affect(hero, Talent.VariedChargeTracker.class).weapon = abilityClass;
 			} else {
 				tracker.detach();
 				Charger charger = Buff.affect(hero, Charger.class);
@@ -275,8 +298,8 @@ public class MeleeWeapon extends Weapon {
 		}
 		if (hero.hasTalent(Talent.JUDGEMENT_ANNOUNCED)) {
 			Talent.CombinedLethalityAbilityTracker tracker = hero.buff(Talent.CombinedLethalityAbilityTracker.class);
-			if (tracker == null || tracker.weapon == this || tracker.weapon == null){
-				Buff.affect(hero, Talent.CombinedLethalityAbilityTracker.class, hero.cooldown()).weapon = this;
+			if (tracker == null || tracker.weapon == abilityKey || tracker.weapon == null){
+				Buff.affect(hero, Talent.CombinedLethalityAbilityTracker.class, hero.cooldown()).weapon = abilityKey;
 			} else {
 				//we triggered the talent, so remove the tracker
 				tracker.detach();

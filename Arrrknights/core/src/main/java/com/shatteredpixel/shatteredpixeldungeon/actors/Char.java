@@ -51,6 +51,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Frost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FrostImbue;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hallucination;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HandCannonMark;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
@@ -460,25 +461,32 @@ public abstract class Char extends Actor {
 				}
 			}
 			Talent.CombinedLethalityAbilityTracker combinedLethality = buff(Talent.CombinedLethalityAbilityTracker.class);
-			if (combinedLethality != null && this instanceof Hero && ((Hero) this).belongings.attackingWeapon() instanceof MeleeWeapon && combinedLethality.weapon != ((Hero) this).belongings.attackingWeapon()){
-				if ( enemy.isAlive() && enemy.alignment != alignment && !Char.hasProp(enemy, Property.BOSS)
-						&& !Char.hasProp(enemy, Property.MINIBOSS) &&
-						(enemy.HP/(float)enemy.HT) <= 0.4f*((Hero)this).pointsInTalent(Talent.JUDGEMENT_ANNOUNCED)/3f) {
-					enemy.HP = 0;
-					for (Buff b : enemy.buffs(Brute.BruteRage.class)){
-						b.detach();
+			if (combinedLethality != null && this instanceof Hero) {
+				KindOfWeapon attacking = ((Hero) this).belongings.attackingWeapon();
+				//the hand cannon shot is a special ability attack, but is not a MeleeWeapon
+				Object attackKey = attacking instanceof HandCannonMark.HandCannonBullet
+						? HandCannonMark.HandCannonBullet.class : attacking;
+				if ((attacking instanceof MeleeWeapon || attacking instanceof HandCannonMark.HandCannonBullet)
+						&& combinedLethality.weapon != attackKey) {
+					if ( enemy.isAlive() && enemy.alignment != alignment && !Char.hasProp(enemy, Property.BOSS)
+							&& !Char.hasProp(enemy, Property.MINIBOSS) &&
+							(enemy.HP/(float)enemy.HT) <= 0.4f*((Hero)this).pointsInTalent(Talent.JUDGEMENT_ANNOUNCED)/3f) {
+						enemy.HP = 0;
+						for (Buff b : enemy.buffs(Brute.BruteRage.class)){
+							b.detach();
+						}
+						if (!enemy.isAlive()) {
+							enemy.die(this);
+						} else {
+							//helps with triggering any on-damage effects that need to activate
+							enemy.damage(-1, this);
+						}
+						if (enemy.sprite != null) {
+							enemy.sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Talent.CombinedLethalityAbilityTracker.class, "executed"));
+						}
 					}
-					if (!enemy.isAlive()) {
-						enemy.die(this);
-					} else {
-						//helps with triggering any on-damage effects that need to activate
-						enemy.damage(-1, this);
-					}
-					if (enemy.sprite != null) {
-						enemy.sprite.showStatus(CharSprite.NEGATIVE, Messages.get(Talent.CombinedLethalityAbilityTracker.class, "executed"));
-					}
+					combinedLethality.detach();
 				}
-				combinedLethality.detach();
 			}
 			// If the enemy is already dead, interrupt the attack.
 			// This matters as defence procs can sometimes inflict self-damage, such as armor glyphs.

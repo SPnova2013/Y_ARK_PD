@@ -12,6 +12,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Splash;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
+import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.SpiritBow;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.MissileWeapon;
@@ -141,6 +142,7 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
         int cell = QuickSlotButton.autoAim(ch, bullet);
         if (cell == -1) return;
 
+        if(hero.hasTalent(Talent.SWORD_HANDGONNE))Buff.prolong(ch, DebuffLevitate.class, DebuffLevitate.DURATION);
         bullet.cast(hero, cell);
         detach();
     }
@@ -156,7 +158,7 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
 
         @Override
         public int damageRoll(Char owner) {
-            return 100;
+            return 1;
         }
 
         @Override
@@ -172,18 +174,39 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
 
         @Override
         public float accuracyFactor(Char owner) {
-            return Char.INFINITE_ACCURACY;
+            return Float.POSITIVE_INFINITY;
         }
         @Override
         protected void onThrow( int cell ) {
             Char enemy = Actor.findChar( cell );
+            Hero hero = curUser instanceof Hero ? (Hero) curUser : null;
+
+            //sword_handgonne makes the follow-up shot count as a special duelist ability:
+            //it joins the ability talent bookkeeping, but spends no weapon charge and does not refresh the mark.
+            boolean asAbility = hero != null && hero.hasTalent(Talent.SWORD_HANDGONNE);
+            KindOfWeapon previousAbilityWeapon = hero != null ? hero.belongings.abilityWeapon : null;
+            if (asAbility) {
+                hero.belongings.abilityWeapon = this;
+                MeleeWeapon.beforeSpecialAbilityUsed(hero, enemy);
+            }
+            boolean hit = false;
             if (enemy == null || enemy == curUser) {
                 parent = null;
                 Splash.at( cell, 0xCC99FFFF, 1 );
             } else {
-                if (!curUser.shoot( enemy, this )) {
+                hit = curUser.shoot( enemy, this );
+                if (!hit) {
                     Splash.at(cell, 0xCC99FFFF, 1);
                 }
+            }
+
+            if (asAbility) {
+
+                hero.belongings.abilityWeapon = previousAbilityWeapon;
+                if (hit && enemy != null && !enemy.isAlive()) {
+                    MeleeWeapon.onAbilityKill(hero, enemy);
+                }
+                MeleeWeapon.afterSpecialAbilityUsed(hero, HandCannonBullet.class);
             }
         }
 

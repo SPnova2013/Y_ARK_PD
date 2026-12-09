@@ -22,6 +22,14 @@ public class DebuffLevitate extends Levitation{
     }
 
     @Override
+    public void fx( boolean on ) {
+        super.fx( on );
+        if (target != null && target.sprite != null) {
+            target.sprite.setDebuffLevitating( on );
+        }
+    }
+
+    @Override
     public void detach() {
         super.detach();
         if (target.paralysed > 0)
