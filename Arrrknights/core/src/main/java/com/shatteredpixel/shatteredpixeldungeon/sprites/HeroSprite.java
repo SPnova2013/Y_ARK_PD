@@ -25,31 +25,29 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
-import com.shatteredpixel.shatteredpixeldungeon.items.armor.PlateArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.SakuraSword;
 import com.watabou.gltextures.SmartTexture;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Image;
-import com.watabou.noosa.MovieClip;
 import com.watabou.noosa.TextureFilm;
 import com.watabou.utils.Callback;
 import com.watabou.utils.PointF;
 import com.watabou.utils.RectF;
 
+import java.util.HashMap;
+
 public class HeroSprite extends CharSprite {
 	private static final int FRAME_WIDTH	= 36;
 	private static final int FRAME_HEIGHT	= 36;
-	
+
 	private static final int RUN_FRAMERATE	= 20;
-	
+
 	private static TextureFilm tiers;
-	
-	private Animation fly;
-	private Animation read;
-	private Animation BoD;
-	private Animation Gawain;
-	private Animation HandCannon;
+
+	protected Animation fly;
+	protected Animation read;
+	private final HashMap<String, Animation> extraAnims = new HashMap<>();
 
 	public HeroSprite() {
 		super();
@@ -64,57 +62,10 @@ public class HeroSprite extends CharSprite {
 		else
 			die();
 	}
-	
+
 	public void updateArmor() {
 		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(tiers(), Dungeon.hero.tier(), 36, 34);
-		//if(Dungeon.hero.CharSkin == Hero.HINA) film = new TextureFilm(texture, 50, 40);
-
-		idle = new Animation( 7, true );
-		idle.frames( film, 41, 42, 43, 44, 45, 46, 41, 42, 43, 44, 45, 46, 41, 42, 43, 44, 45, 46, 41, 42, 43, 44, 45, 46, 41, 42, 43, 47, 48, 46 );
-
-		run = new Animation( RUN_FRAMERATE, true );
-		run.frames( film, 1, 2, 3, 4, 5, 6, 7, 8 );
-		
-		die = new Animation( 8, false );
-		die.frames( film, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 );
-		
-		attack = new Animation( 25, false );
-		attack.frames( film, 9, 10, 11, 12, 13, 14, 15, 16, 17 );
-
-		Sattack = new Animation(15, false);
-		Sattack.frames(film, 9, 11, 14, 16);
-		
-		zap = attack.clone();
-		
-		operate = new Animation( 8, false );
-		operate.frames( film, 37, 38, 37, 38 );
-
-		eat = operate.clone();
-		
-		fly = new Animation( 1, true );
-		fly.frames( film, 39, 40 );
-
-		read = new Animation( 10, false );
-		read.frames( film, 18, 19, 20, 21, 22, 23, 24, 25, 25, 25 );
-
-		specialIdle = idle.clone();
-
-		specialAfterAttack = new Animation( 1, false );
-		specialAfterAttack.frames(attack.frames[attack.frames.length-1]);
-		BoD = specialAfterAttack.clone();
-		Gawain = attack.clone();
-		HandCannon = attack.clone();
-
-		if(Dungeon.hero.CharSkin == Hero.HINA) updateHinaSkin();//除此之外，还需要在镜像卷轴和虹卫秘卷处增加非典型皮肤的适配
-		if(Dungeon.hero.CharSkin == Hero.NEURO) updateNeuroSkin();
-		if(Dungeon.hero.CharSkin == Hero.WISADEL) updateWisadelSkin();
-		if(Dungeon.hero.CharSkin == Hero.TENMA) updateTenmaSkin();
-		if(Dungeon.hero.CharSkin == Hero.ES) updateEsSkin();
-		if(Dungeon.hero.CharSkin == Hero.NEURO_ANGEL) updateNeuroAngelSkin();
-		if(Dungeon.hero.CharSkin == Hero.NEURO_CAT) updateNeuroCatSkin();
-		if(Dungeon.hero.CharSkin == Hero.NEURO_JOKER) updateNeuroJokerSkin();
-		if(Dungeon.hero.CharSkin == Hero.NEURO_WITCH) updateNeuroWitchSkin();
+		HeroAnimProfile.forHero(Dungeon.hero).applyToHero(this, Dungeon.hero, extraAnims);
 
 		if (Dungeon.hero.isAlive())
 			idle();
@@ -122,217 +73,32 @@ public class HeroSprite extends CharSprite {
 			die();
 	}
 
-	public void updateHinaSkin() {
-		TextureFilm film = new TextureFilm(texture, 50, 40);
-		idle = new MovieClip.Animation( 7, true );
-		idle.frames( film, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 45, 46, 47, 48, 49, 50, 51, 52, 53,
-				53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 54, 55, 56, 57, 58, 59, 60,
-				53, 53, 53, 53, 53, 53, 53, 61, 62, 63);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 1, 2, 3, 4, 5, 6, 7, 8 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39 );
-		attack = new MovieClip.Animation( 25, false );
-		attack.frames( film, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 );
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 40, 41, 40, 41 );
-		eat = operate.clone();
-		fly = new Animation( 8, true );
-		fly.frames( film, 42, 43, 44 );
-		read = new Animation( 10, false );
-		read.frames( film, 21, 22, 23, 24, 25, 26, 27, 28 );
+	/**
+	 * 播放按名称注册的角色/皮肤专属动画；若当前配置未定义该动作，则自动回退到 attack。
+	 */
+	public void playExtra(String key) {
+		playExtra(key, -1, null);
 	}
 
-	public void updateNeuroSkin() {
-		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(texture, 36, 36);
-		idle = new MovieClip.Animation( 7, false );
-		idle.frames( film, 41, 41, 41 ,41, 41, 41, 41, 41 ,41, 41, 41, 41 ,41, 41, 41, 41 ,41, 41, 41, 41 ,41, 41, 41, 41 ,41, 41, 42, 43, 44, 45, 46, 45, 46, 45, 46, 45, 46, 45, 46, 45, 46);
-		specialIdle = new MovieClip.Animation( 7, true );
-		specialIdle.frames(film, 45, 46);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 1, 2, 3, 4, 5, 6, 7, 8 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 );
-		attack = new MovieClip.Animation( 25, false );
-		attack.frames( film, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 );
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 37, 38, 37, 38 );
-		eat = new Animation( 8, false );
-		eat.frames( film, 47, 48, 49, 50, 51, 52, 53);
-		fly = new Animation( 1, true );
-		fly.frames( film, 39, 39, 40, 40 );
-		read = new Animation( 10, false );
-		read.frames( film, 20, 21, 22, 23, 24, 25 );
+	public void playExtra(String key, int targetCell) {
+		playExtra(key, targetCell, null);
 	}
-	public void updateWisadelSkin() {
-		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(tiers(), Dungeon.hero.tier(), 36, 36);
-		idle = new MovieClip.Animation( 7, true );
-		idle.frames( film, 41, 42, 43, 44, 45, 46, 47, 48);
-		if(Dungeon.hero.belongings.armor instanceof PlateArmor || Dungeon.hero.SK3 != null){
-			idle = new MovieClip.Animation( 7, false );
-			idle.frames( film, 41, 42, 43, 44, 45, 46, 47, 48);
+
+	public void playExtra(String key, int targetCell, final Callback onComplete) {
+		if (targetCell >= 0 && ch != null) {
+			turnTo(ch.pos, targetCell);
 		}
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 1, 2, 3, 4, 5, 6, 7, 8 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 );
-		attack = new MovieClip.Animation( 16, false );
-		attack.frames( film, 9, 10, 11, 12, 13, 14, 15, 16, 17);
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 37, 38, 37, 38 );
-		eat = operate.clone();
-		fly = new Animation( 1, true );
-		fly.frames( film, 39, 40 );
-		read = new Animation( 10, false );
-		read.frames( film, 18, 19, 20, 21, 22, 23, 24, 25 );
-	}
-	public void updateTenmaSkin() {
-		TextureFilm film = new TextureFilm(texture, 36, 36);
-		idle = new MovieClip.Animation( 7, true );
-		idle.frames( film, 41, 42, 43, 44, 45, 46, 47, 48);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 1, 2, 3, 4, 5, 6, 7, 8 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36 );
-		attack = new MovieClip.Animation( 16, false );
-		attack.frames( film, 9, 10, 11, 12, 13, 14, 15, 16, 17);
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 37, 38, 37, 38 );
-		eat = operate.clone();
-		fly = new Animation( 1, true );
-		fly.frames( film, 39, 40 );
-		read = new Animation( 10, false );
-		read.frames( film, 18, 19, 20, 21, 22, 23, 24, 25 );
-
-		specialAfterAttack = new MovieClip.Animation( 16, false );
-		specialAfterAttack.frames( film, 49, 50, 51, 52, 53);
-
-		BoD = new MovieClip.Animation( 1, false );
-		BoD.frames( film, 54, 55);
-	}
-	public void updateEsSkin() {
-		TextureFilm film = new TextureFilm(texture, 80, 50);
-		idle = new MovieClip.Animation( 5, true );
-		idle.frames( film, 61,62,63,64,61,62,63,64,61,62,63,64,61,62,63,64,61,62,63,64,65,65,65,65);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film,  50, 51, 52, 53, 54, 55, 56);
-		attack = new MovieClip.Animation( 18, false );
-		attack.frames( film, 11, 12, 13, 14, 15, 16, 17, 18 );
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film,  57, 58);
-		eat = operate.clone();
-		fly = new Animation( 8, true );
-		fly.frames( film,  59, 60);
-		read = new Animation( 15, false );
-		read.frames( film,  19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49);
-
-		Gawain = new Animation(30, false);
-		Gawain.frames(film, 66,67,68,69,70,71,72,73,74,75,76,77,78,79,80);
-	}
-
-	public void updateNeuroAngelSkin() {
-		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(texture, 36, 36);
-		idle = new MovieClip.Animation( 7, false );
-		idle.frames( film, 0);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 25,26,27,28,29,30,31,32 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 33,34,35,36,37,38,39,40,41,42,43);
-		attack = new MovieClip.Animation( 25, false );
-		attack.frames( film, 44,45,46,47,48,49,50,51,52);
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 10,11,12,13,14,15,16,17);
-		eat = new Animation( 8, false );
-		eat.frames( film, 18,19,20,21,22,23,24);
-		fly = new Animation( 1, true );
-		fly.frames( film, 8,9 );
-		read = new Animation( 10, false );
-		read.frames( film, 0,1,2,3,4,5,6,7);
-	}
-	public void updateNeuroCatSkin() {
-		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(texture, 36, 36);
-		idle = new MovieClip.Animation( 7, false );
-		idle.frames( film, 0, 0, 0 ,0, 0, 0, 0, 0 ,0, 0, 0, 0 ,0, 0, 0, 0 ,0, 0, 0, 0 ,0, 0, 0, 0 ,0, 0, 1, 2, 3, 4, 5, 6, 7, 6, 7,6,7,6,7);
-		specialIdle = new MovieClip.Animation( 7, true );
-		specialIdle.frames(film, 6, 7);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 25,26,27,28,29,30,31,32 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 33,34,35,36,37,38,39,40,41,42,43);
-		attack = new MovieClip.Animation( 25, false );
-		attack.frames( film, 44,45,46,47,48,49,50,51,52);
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 10,11,12,13,14,15,16,17);
-		eat = new Animation( 8, false );
-		eat.frames( film, 18,19,20,21,22,23,24);
-		fly = new Animation( 1, true );
-		fly.frames( film, 8,9 );
-		read = new Animation( 10, false );
-		read = operate.clone();
-	}
-	public void updateNeuroJokerSkin() {
-		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(texture, 36, 36);
-		idle = new MovieClip.Animation( 7, false );
-		idle.frames( film, 0);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 25,26,27,28,29,30,31,32 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 33,34,35,36,37,38,39,40,41,42,43);
-		attack = new MovieClip.Animation( 25, false );
-		attack.frames( film, 44,45,46,47,48,49,50,51,52);
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 10,11,12,13,14,15,16,17);
-		eat = new Animation( 8, false );
-		eat.frames( film, 18,19,20,21,22,23,24);
-		fly = new Animation( 1, true );
-		fly.frames( film, 8,9 );
-		read = new Animation( 10, false );
-		read.frames( film, 0,1,2,3,4,5,6,7);
-	}
-	public void updateNeuroWitchSkin() {
-		texture(Dungeon.hero.heroClass.spritesheet());
-		TextureFilm film = new TextureFilm(texture, 36, 36);
-		idle = new MovieClip.Animation( 7, false );
-		idle.frames( film, 0);
-		run = new MovieClip.Animation( 20, true );
-		run.frames( film, 25,26,27,28,29,30,31,32 );
-		die = new MovieClip.Animation( 8, false );
-		die.frames( film, 33,34,35,36,37,38,39,40,41,42,43);
-		attack = new MovieClip.Animation( 25, false );
-		attack.frames( film, 44,45,46,47,48,49,50,51,52);
-		Sattack = attack.clone();
-		zap = attack.clone();
-		operate = new Animation( 8, false );
-		operate.frames( film, 10,11,12,13,14,15,16,17);
-		eat = new Animation( 8, false );
-		eat.frames( film, 18,19,20,21,22,23,24);
-		fly = new Animation( 1, true );
-		fly.frames( film, 8,9 );
-		read = new Animation( 10, false );
-		read.frames( film, 0,1,2,3,4,5,6,7);
+		animCallback = new Callback() {
+			@Override
+			public void call() {
+				idle();
+				if (onComplete != null) {
+					onComplete.call();
+				}
+			}
+		};
+		Animation anim = extraAnims.get(key);
+		play(anim != null ? anim : attack, true);
 	}
 
 	@Override
@@ -361,21 +127,20 @@ public class HeroSprite extends CharSprite {
 	@Override
 	public void jump( int from, int to, Callback callback ) {
 		super.jump( from, to, callback );
-		if (Dungeon.hero != null && Dungeon.hero.CharSkin == Hero.ES) {
-			play(Gawain);
-		} else play( fly );
+		Animation gawain = extraAnims.get(HeroAnimProfile.EXTRA_GAWAIN);
+		play(gawain != null ? gawain : fly);
 	}
 
 	@Override
 	public void jump( int from, int to, float height, float duration , Callback callback) {
 		super.jump(from, to, height, duration, callback);
-		if (Dungeon.hero != null && Dungeon.hero.CharSkin == Hero.ES) {
-			play(Gawain);
-		} else play( fly );
+		Animation gawain = extraAnims.get(HeroAnimProfile.EXTRA_GAWAIN);
+		play(gawain != null ? gawain : fly);
 	}
 
 	public void BoD() {
-		play( BoD );
+		Animation bod = extraAnims.get(HeroAnimProfile.EXTRA_BOD);
+		play(bod != null ? bod : specialAfterAttack);
 	}
 
 	public void read() {
@@ -392,55 +157,37 @@ public class HeroSprite extends CharSprite {
 	@Override
 	public void bloodBurstA(PointF from, int damage) {
 		//Does nothing.
-
-		/*
-		 * This is both for visual clarity, and also for content ratings regarding violence
-		 * towards human characters. The heroes are the only human or human-like characters which
-		 * participate in combat, so removing all blood associated with them is a simple way to
-		 * reduce the violence rating of the game.
-		 */
 	}
 
 	@Override
 	public void update() {
 		sleeping = ch.isAlive() && ((Hero)ch).resting;
-		
+
 		super.update();
 	}
-	
+
 	public void sprint( float speed ) {
 		run.delay = 1f / speed / RUN_FRAMERATE;
 	}
-	
+
 	public static TextureFilm tiers() {
 		if (tiers == null) {
 			SmartTexture texture = TextureCache.get( Assets.Sprites.AMIYA );
 			tiers = new TextureFilm( texture, texture.width, FRAME_HEIGHT );
 		}
-		
+
 		return tiers;
 	}
+
 	public static PointF getAvatarFrameSize(HeroClass cl, int skinId) {
-		switch (skinId) {
-			case Hero.HINA:
-				return new PointF(50, 40);
-			case Hero.ES:
-				return new PointF(80, 60);
-			case Hero.NEURO:
-			case Hero.WISADEL:
-			case Hero.TENMA:
-			case Hero.NEURO_ANGEL:
-			case Hero.NEURO_CAT:
-			case Hero.NEURO_JOKER:
-			case Hero.NEURO_WITCH:
-				return new PointF(36, 36);
-			default:
-				return new PointF(36, 36);
-		}
+		HeroAnimProfile profile = HeroAnimProfile.forSkin(cl, skinId);
+		return new PointF(profile.avatarW, profile.avatarH);
 	}
+
 	public static Image avatar(HeroClass cl, int armorTier) {
 		return avatar(cl, armorTier, 0);
 	}
+
 	public static Image avatar(HeroClass cl, int armorTier, int skinId) {
 		PointF frameSize = getAvatarFrameSize(cl, skinId);
 		int frameWidth = (int)frameSize.x;
@@ -480,6 +227,7 @@ public class HeroSprite extends CharSprite {
 			super.onComplete(anim);
 		}
 	}
+
 	private void playSpecialAfterAttack() {
 		final Callback originalCallback = animCallback;
 		super.isMoving = true;
@@ -494,11 +242,15 @@ public class HeroSprite extends CharSprite {
 				idle();
 			}
 		};
-		if(Dungeon.hero.getEnemy() != null
+		if (Dungeon.hero.getEnemy() != null
 				&& !Dungeon.hero.getEnemy().isAlive()
 				&& Dungeon.hero.CharSkin == Hero.TENMA
 				&& Dungeon.hero.belongings.weapon instanceof SakuraSword
-				&& (((SakuraSword)Dungeon.hero.belongings.weapon).isExMode() || ((SakuraSword)Dungeon.hero.belongings.weapon).charge == 0)) play(BoD);
-		else play(specialAfterAttack);
+				&& (((SakuraSword)Dungeon.hero.belongings.weapon).isExMode()
+						|| ((SakuraSword)Dungeon.hero.belongings.weapon).charge == 0)) {
+			BoD();
+		} else {
+			play(specialAfterAttack);
+		}
 	}
 }

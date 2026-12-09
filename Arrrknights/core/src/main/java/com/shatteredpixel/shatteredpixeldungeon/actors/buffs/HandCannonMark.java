@@ -24,6 +24,8 @@ import com.shatteredpixel.shatteredpixeldungeon.plants.Sorrowmoss;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Starflower;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Stormvine;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Swiftthistle;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroAnimProfile;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
@@ -34,6 +36,7 @@ import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.Bundle;
+import com.watabou.utils.Callback;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
 
@@ -144,12 +147,23 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
 
         if(hero.hasTalent(Talent.SWORD_HANDGONNE))Buff.prolong(ch, DebuffLevitate.class, DebuffLevitate.DURATION);
         bullet.cast(hero, cell);
+        if (hero.sprite instanceof HeroSprite) {
+            ((HeroSprite) hero.sprite).playExtra(HeroAnimProfile.EXTRA_HAND_CANNON, cell, new Callback(){
+                @Override
+                public void call() {
+                    if(hero.hasTalent(Talent.SWORD_HANDGONNE) && hero.pointsInTalent(Talent.SWORD_HANDGONNE) >= 2){
+                        bullet.cast(hero, cell);
+                        ((HeroSprite) hero.sprite).playExtra(HeroAnimProfile.EXTRA_HAND_CANNON, cell);
+                    }
+                }
+            });
+        }
         detach();
     }
 
     public static class HandCannonBullet extends MissileWeapon {
         {
-            image = ItemSpriteSheet.SPIRIT_ARROW;
+            image = ItemSpriteSheet.HAND_CANNON_BULLET;
 
             hitSound = Assets.Sounds.HIT_ARROW;
 
@@ -163,7 +177,6 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
 
         @Override
         public int proc(Char attacker, Char defender, int damage) {
-            GLog.h(defender.name());
             return super.proc(attacker, defender, damage);
         }
 

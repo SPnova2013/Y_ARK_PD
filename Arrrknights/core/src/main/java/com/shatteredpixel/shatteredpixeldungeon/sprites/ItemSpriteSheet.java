@@ -94,6 +94,7 @@ public class ItemSpriteSheet {
 	public static final int TENGU_BOMB      = UNCOLLECTIBLE+9;
 	public static final int TENGU_SHOCKER   = UNCOLLECTIBLE+10;
 	public static final int INFO_CERTI   = UNCOLLECTIBLE+11;
+	public static final int HAND_CANNON_BULLET   = UNCOLLECTIBLE+12;
 	static{
 		assignItemRect(GOLD,        16, 16);
 		assignItemRect(DEWDROP,     16, 16);
@@ -107,6 +108,7 @@ public class ItemSpriteSheet {
 		assignItemRect(TENGU_BOMB,      16, 16);
 		assignItemRect(TENGU_SHOCKER,   16, 16);
 		assignItemRect(INFO_CERTI,   16, 16);
+		assignItemRect(HAND_CANNON_BULLET,   16, 16);
 	}
 
 	private static final int CONTAINERS     =                               xy(1, 3);   //16 slots
