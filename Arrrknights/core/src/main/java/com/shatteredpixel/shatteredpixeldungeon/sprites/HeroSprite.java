@@ -91,9 +91,11 @@ public class HeroSprite extends CharSprite {
 		animCallback = new Callback() {
 			@Override
 			public void call() {
-				idle();
 				if (onComplete != null) {
 					onComplete.call();
+				}
+				if (finished) {
+					idle();
 				}
 			}
 		};

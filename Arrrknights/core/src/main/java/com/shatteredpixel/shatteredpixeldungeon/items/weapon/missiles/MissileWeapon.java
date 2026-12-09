@@ -67,7 +67,7 @@ abstract public class MissileWeapon extends Weapon {
 	}
 
 	protected boolean sticky = true;
-	
+	protected boolean projecting = false;
 	protected static final float MAX_DURABILITY = 100;
 	protected float durability = MAX_DURABILITY;
 	protected float baseUses = 10;
@@ -169,7 +169,7 @@ abstract public class MissileWeapon extends Weapon {
 				}
 			}
 		}
-
+		if(this.projecting) projecting = true;
 		if (projecting && !Dungeon.level.solid[dst] && Dungeon.level.distance(user.pos, dst) <= 4){
 			return dst;
 		} else {

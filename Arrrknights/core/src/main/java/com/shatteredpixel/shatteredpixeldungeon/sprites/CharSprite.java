@@ -91,6 +91,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	//DebuffLevitate lifts the sprite off the ground and adds a small shiver;
 	//the shadow is built before this offset, so it stays on the floor.
 	private boolean debuffLevitating = false;
+	private boolean skillHovering = false;
 	private float levitateLift = 0f;
 	private float levitateJitterX = 0f;
 	private float levitateJitterY = 0f;
@@ -263,6 +264,11 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	//called by DebuffLevitate.fx, so the visual lift only applies to the knock-up debuff
 	public void setDebuffLevitating( boolean on ) {
 		debuffLevitating = on;
+	}
+
+	//used by skill animations (e.g. Irene Judgement) to hover smoothly without shiver
+	public void setSkillHovering( boolean on ) {
+		skillHovering = on;
 	}
 	
 	public void showStatus( int color, String text, Object... args ) {
@@ -844,7 +850,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 			resetColor();
 		}
 
-		float targetLift = debuffLevitating && visible ? DungeonTilemap.SIZE * 0.25f : 0f;
+		float targetLift = (debuffLevitating || skillHovering) && visible ? DungeonTilemap.SIZE * 0.25f : 0f;
 		if (levitateLift != targetLift) {
 			levitateLift += (targetLift - levitateLift) * Math.min(1f, Game.elapsed * 12f);
 			if (Math.abs(targetLift - levitateLift) < 0.1f) {
@@ -1054,7 +1060,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 					0, 0, 0, aa * .6f);
 
 			script.drawQuad(buffer);
-		} else if (levitateOffsetApplied || debuffLevitating) {
+		} else if (levitateOffsetApplied || debuffLevitating || skillHovering) {
 			updateMatrix();
 		}
 

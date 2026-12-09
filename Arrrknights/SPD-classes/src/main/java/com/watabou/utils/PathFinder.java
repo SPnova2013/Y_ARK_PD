@@ -48,6 +48,10 @@ public class PathFinder {
 	//Useful for some logic functions, but is slower due to lack of array-access order.
 	public static int[] CIRCLE4;
 	public static int[] CIRCLE8;
+	public static int[] CIRCLE5x5;
+
+	public static int[] DIAMOND3x3;
+	public static int[] DIAMOND5x5;
 	
 	public static void setMapSize( int width, int height ) {
 		
@@ -70,6 +74,10 @@ public class PathFinder {
 
 		CIRCLE4 = new int[]{-width, +1, +width, -1};
 		CIRCLE8 = new int[]{-width-1, -width, -width+1, +1, +width+1, +width, +width-1, -1};
+		CIRCLE5x5 = new int[]{-width-1, -width, -width+1, +1, +width+1, +width, +width-1, -1, -2*width-1, -2*width, -2*width+1, -width-2, -width+2, -2, +2, width-2, width+2, 2*width-1, 2*width, 2*width+1};
+
+		DIAMOND3x3 = NEIGHBOURS4;
+		DIAMOND5x5 = new int[]{-width-1, -width, -width+1, +1, +width+1, +width, +width-1, -1, -2*width, -2, +2, 2*width};
 	}
 
 	public static Path find( int from, int to, boolean[] passable ) {

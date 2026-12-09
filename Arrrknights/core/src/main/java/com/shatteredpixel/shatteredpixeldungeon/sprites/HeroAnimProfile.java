@@ -19,6 +19,7 @@ public class HeroAnimProfile {
 	public static final String EXTRA_BOD = "bod";
 	public static final String EXTRA_GAWAIN = "gawain";
 	public static final String EXTRA_HAND_CANNON = "hand_cannon";
+	public static final String EXTRA_IRENE_JUDGEMENT = "irene_judgement";
 
 	public static class AnimSpec {
 		public final int fps;
@@ -111,7 +112,8 @@ public class HeroAnimProfile {
 
 	private static final HeroAnimProfile DEFAULT = buildDefault();
 	private static final HeroAnimProfile IRENE_DEFAULT = DEFAULT.copy()
-			.extra(EXTRA_HAND_CANNON, 25, false, 50, 51, 52, 53, 54, 55);
+			.extra(EXTRA_HAND_CANNON, 25, false, 50, 51, 52, 53, 54, 55)
+			.extra(EXTRA_IRENE_JUDGEMENT, 42, false, 56, 57, 58, 59, 60, 61);
 
 	private static final HeroAnimProfile HINA = buildHina();
 	private static final HeroAnimProfile NEURO = buildNeuro();
