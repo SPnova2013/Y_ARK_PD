@@ -217,6 +217,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MidnightSword
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.PatriotSpear;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.R4C;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RadiantSpear;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Rapier;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RhodesSword;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoundShield;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RunicBlade;
@@ -278,6 +279,7 @@ public enum Catalog {
 		WEAPONS.seen.put( NEARL_AXE.class,               false);
 		WEAPONS.seen.put( Violin.class,               false);
 		WEAPONS.seen.put( FreshInspiration.class,               false);
+		WEAPONS.seen.put( Rapier.class,               false);
 
 		WEAPONS.seen.put( Shortsword.class,                 false);
 		WEAPONS.seen.put( HandAxe.class,                    false);

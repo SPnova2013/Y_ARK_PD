@@ -132,7 +132,7 @@ public class MeleeWeapon extends Weapon {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (action.equals(AC_ABILITY)){
-			return Messages.get(this, "ability_name");
+			return Messages.get(this, "ac_ability");
 		} else {
 			return super.actionName(action, hero);
 		}
@@ -257,7 +257,7 @@ public class MeleeWeapon extends Weapon {
 		}
 		charger.lastAbilityWeapon = this;
 		int targetId = target != null ? target.id() : -1;
-		Buff.prolong(hero, HandCannonMark.class, HandCannonMark.DURATION).set(targetId);
+		if(Dungeon.hero.subClassSet.contains(HeroSubClass.INQUISITOR))Buff.prolong(hero, HandCannonMark.class, HandCannonMark.DURATION).set(targetId);
 		updateQuickslot();
 	}
 

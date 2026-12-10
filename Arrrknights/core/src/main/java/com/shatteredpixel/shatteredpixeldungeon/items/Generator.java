@@ -272,6 +272,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MidnightSword
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Naginata;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.NEARL_AXE;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.R4C;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Rapier;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RadiantSpear;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RoundShield;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.RunicBlade;
@@ -501,9 +502,10 @@ public class Generator {
                     ChenSword.class,
                     RhodesSword.class,
                     Violin.class,
-                    FreshInspiration.class
+                    FreshInspiration.class,
+                    Rapier.class
             };
-            WEP_T1.probs = new float[]{1, 1, 1, 0, 1, 1, 0, 0, 0, 0};
+            WEP_T1.probs = new float[]{1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0};
 
             WEP_T2.classes = new Class<?>[]{
                     Shortsword.class,

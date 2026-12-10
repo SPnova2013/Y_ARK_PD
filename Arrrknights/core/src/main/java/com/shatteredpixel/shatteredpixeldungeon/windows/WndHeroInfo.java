@@ -82,7 +82,7 @@ public class WndHeroInfo extends WndTabbed {
 				tabIcon = new ItemSprite(ItemSpriteSheet.R4C, null);
 				break;
 			case IRENE:
-				tabIcon = new ItemSprite(ItemSpriteSheet.BATTLE_AXE, null);
+				tabIcon = new ItemSprite(ItemSpriteSheet.RAPIER, null);
 				break;
 		}
 
@@ -205,7 +205,7 @@ public class WndHeroInfo extends WndTabbed {
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;
 				case IRENE:
-					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.BATTLE_AXE),
+					icons = new Image[]{ new ItemSprite(ItemSpriteSheet.RAPIER),
 							new ItemSprite(ItemSpriteSheet.NULL_DEF),
 							new ItemSprite(ItemSpriteSheet.SCROLL_ISAZ)};
 					break;

@@ -65,6 +65,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
  import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify;
  import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfLullaby;
  import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMagicMapping;
+ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfMirrorImage;
  import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRage;
  import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfRemoveCurse;
  import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
@@ -103,6 +104,7 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
  import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
  import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Murakumo;
  import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.NEARL_AXE;
+ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Rapier;
  import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.SwordofArtorius;
  import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Violin;
  import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.WornShortsword;
@@ -534,22 +536,25 @@ package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 	 }
 
 	 private void initIrene(Hero hero) {
-		 SwordofArtorius swordofartorius;
-		 swordofartorius = new SwordofArtorius();
-		 (hero.belongings.weapon = swordofartorius).identify();
+		 Rapier rapier = new Rapier();
+		 (hero.belongings.weapon = rapier).identify();
 		 hero.belongings.weapon.activate(hero);
+		 Dungeon.quickslot.setSlot(0, rapier);
 
-		 RingOfEnergy roe = new RingOfEnergy();
-		 (hero.belongings.ring = roe).upgrade(20).identify();
-		 hero.belongings.ring.activate( hero );
+		 new VelvetPouch().collect();
+		 Dungeon.LimitedDrops.VELVET_POUCH.drop();
 
-		 RingOfMight rom = new RingOfMight();
-		 (hero.belongings.misc = rom).upgrade(20).identify();
-		 hero.belongings.misc.activate( hero );
+		 new ScrollHolder().collect();
+		 Dungeon.LimitedDrops.SCROLL_HOLDER.drop();
 
-		 StaffOfVision sov = new StaffOfVision();
-		 sov.upgrade(20).identify().collect();
-		 Dungeon.quickslot.setSlot(0, sov);
+		 new PotionOfStrength().identify();
+		 new ScrollOfMirrorImage().identify();
+
+		 SkillBook skillB;
+		 skillB = new SkillBook();
+		 skillB.quantity(1).collect();
+		 Dungeon.quickslot.setSlot(1, skillB);
+		 new DewVial().collect();
 	 }
 	public String title() {
 		return Messages.get(HeroClass.class, title);

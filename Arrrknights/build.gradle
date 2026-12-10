@@ -19,8 +19,8 @@ allprojects {
         appName = '昨日碎梦地牢-S'
         appPackageName = 'com.shatteredpixel.yesterdaypixel.indev'
 
-        appVersionCode = 260529
-        appVersionName = 'Y-0.4.5-EX9-260529'
+        appVersionCode = 261210
+        appVersionName = 'Y-0.4.5-EX9-261210'
 
         appJavaCompatibility = JavaVersion.VERSION_11
 

@@ -63,19 +63,16 @@ public class StyledButton extends Button {
 		bg.y = y;
 		bg.size( width, height );
 		
-		float componentWidth = 0;
-		
-		if (icon != null) componentWidth += icon.width() + 2;
+		float iconOffset = (icon != null) ? icon.width() + 2 : 0;
+		float componentWidth = iconOffset;
 		
 		if (text != null && !text.text().equals("")){
 			if (multiline) text.maxWidth( (int)(width - componentWidth - bg.marginHor() - 2));
 			componentWidth += text.width() + 2;
 
 			text.setPos(
-					//leftJustify was only ever stored, never applied, so every such button
-					//still had its text block centred and the offset varied with the label
 					leftJustify
-							? x + bg.marginLeft() + 1
+							? x + bg.marginLeft() + 1 + iconOffset
 							: x + (width() + componentWidth)/2f - text.width() - 1,
 					y + (height() - text.height()) / 2f
 			);
@@ -85,7 +82,9 @@ public class StyledButton extends Button {
 		
 		if (icon != null) {
 			
-			icon.x = x + (width() - componentWidth)/2f + 1;
+			icon.x = leftJustify
+					? x + bg.marginLeft() + 1
+					: x + (width() - componentWidth)/2f + 1;
 			icon.y = y + (height() - icon.height()) / 2f;
 			PixelScene.align(icon);
 		}

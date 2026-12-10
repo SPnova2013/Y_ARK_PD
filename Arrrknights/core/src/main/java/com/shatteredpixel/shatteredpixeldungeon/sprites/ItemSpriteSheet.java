@@ -229,6 +229,7 @@ public class ItemSpriteSheet {
 	public static final int NEARL_AXE     = WEP_TIER1+8;
 	public static final int VIOLIN     = WEP_TIER1+9;
 	public static final int FINSPIRATION	= WEP_TIER1+10;
+	public static final int RAPIER          = WEP_TIER1+11;
 	static{
 		assignItemRect(WORN_SHORTSWORD, 16, 16);
 		assignItemRect(EX41, 			16, 16);
@@ -240,6 +241,8 @@ public class ItemSpriteSheet {
 		assignItemRect(YATO,     16, 16);
 		assignItemRect(NEARL_AXE,     16, 16);
 		assignItemRect(VIOLIN,     16, 16);
+		assignItemRect(FINSPIRATION, 16, 16);
+		assignItemRect(RAPIER,          16, 16);
 	}
 
 	private static final int WEP_TIER2      =                               xy(17, 7);   //8 slots
