@@ -364,9 +364,34 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
             projecting = true;
         }
 
+        private boolean isSplashHit = false;
+
+        protected int baseDamageRoll(Char owner) {
+            return Random.NormalIntRange(1, Dungeon.hero.lvl);
+        }
+
         @Override
         public int damageRoll(Char owner) {
-            return 5;
+            int dmg = baseDamageRoll(owner);
+            if (!isSplashHit && owner instanceof Hero && ((Hero) owner).hasTalent(Talent.BLAST_UNIT)) {
+                dmg = Math.round(dmg * (1f + 0.1f * ((Hero) owner).pointsInTalent(Talent.BLAST_UNIT)));
+            }
+            return dmg;
+        }
+
+        private static int[] blastOffsets(int pts) {
+            switch (pts) {
+                case 1:
+                    return PathFinder.DIAMOND3x3;
+                case 2:
+                    return PathFinder.NEIGHBOURS8;
+                case 3:
+                    return PathFinder.DIAMOND5x5;
+                case 4:
+                    return PathFinder.CIRCLE5x5;
+                default:
+                    return null;
+            }
         }
 
         @Override
@@ -426,6 +451,9 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
                 hero.belongings.abilityWeapon = this;
                 MeleeWeapon.beforeSpecialAbilityUsed(hero, enemy);
             }
+            int blastPts = hero != null ? hero.pointsInTalent(Talent.BLAST_UNIT) : 0;
+            float blastScale = 1f + (HandCannonBlast.MAX_BLAST_SCALE - 1f) * (blastPts / 4f);
+
             boolean hit = false;
             if (enemy == null || enemy == curUser) {
                 parent = null;
@@ -433,16 +461,59 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
             } else {
                 hit = curUser.shoot(enemy, this);
                 if (hit) {
-                    new HandCannonBlast().centerAndPlay(cell);
+                    HandCannonBlast.playAt(cell, blastScale);
                 } else {
                     Splash.at(cell, 0xCC99FFFF, 1);
                 }
             }
 
+            Char killedEnemy = (hit && enemy != null && !enemy.isAlive()) ? enemy : null;
+
+            int[] offsets = blastOffsets(blastPts);
+            if (offsets != null && curUser != null && Dungeon.level != null) {
+                int w = Dungeon.level.width();
+                int len = Dungeon.level.length();
+                int tx = cell % w;
+                int ty = cell / w;
+
+                isSplashHit = true;
+                try {
+                    for (int offset : offsets) {
+                        int c = cell + offset;
+                        if (c < 0 || c >= len) {
+                            continue;
+                        }
+                        int dx = Math.abs((c % w) - tx);
+                        int dy = Math.abs((c / w) - ty);
+                        if (dx > 2 || dy > 2 || Dungeon.level.solid[c]) {
+                            continue;
+                        }
+                        if (dx + dy > 1 && new Ballistica(cell, c, Ballistica.STOP_TARGET | Ballistica.STOP_SOLID).collisionPos != c) {
+                            continue;
+                        }
+                        Char splashed = Actor.findChar(c);
+                        if (splashed == null
+                                || splashed == hero
+                                || splashed == enemy
+                                || splashed.alignment != Char.Alignment.ENEMY
+                                || !splashed.isAlive()) {
+                            continue;
+                        }
+                        if (curUser.shoot(splashed, this)) {
+                            if (!splashed.isAlive() && killedEnemy == null) {
+                                killedEnemy = splashed;
+                            }
+                        }
+                    }
+                } finally {
+                    isSplashHit = false;
+                }
+            }
+
             if (asAbility) {
                 hero.belongings.abilityWeapon = previousAbilityWeapon;
-                if (hit && enemy != null && !enemy.isAlive()) {
-                    MeleeWeapon.onAbilityKill(hero, enemy);
+                if (killedEnemy != null) {
+                    MeleeWeapon.onAbilityKill(hero, killedEnemy);
                 }
                 MeleeWeapon.afterSpecialAbilityUsed(hero, HandCannonBullet.class);
             }
