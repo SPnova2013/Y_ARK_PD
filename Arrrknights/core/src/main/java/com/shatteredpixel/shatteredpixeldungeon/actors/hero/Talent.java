@@ -681,7 +681,9 @@ public enum Talent {
 			}
 		}
 
-		if (talent == POLICE_SENSE && (hero.pointsInTalent(POLICE_SENSE) == 2 || hero.pointsInTalent(JUDGMENT_INTUITION) == 2)){
+		if ((talent == POLICE_SENSE && hero.pointsInTalent(POLICE_SENSE) == 2)
+				|| (talent == JUDGMENT_INTUITION && hero.pointsInTalent(JUDGMENT_INTUITION) == 2)
+		){
 			for (Item item : Dungeon.hero.belongings){
 				if (item instanceof Weapon){
 					((Weapon) item).cursedKnown = true;

@@ -61,7 +61,7 @@ public class RlyehText extends NPC {
 
                             @Override
                             protected void onSelect(int index) {
-                                if (index < 2) {
+                                if (index >= 0 && index <= 2) {
                                     Ghost.SpawnConfig.setDecidedDepth(index + 2);
                                     Ghost.SpawnConfig.setTierChances(new float[]{
                                             0,//0阶
@@ -99,7 +99,7 @@ public class RlyehText extends NPC {
 
                             @Override
                             protected void onSelect(int index) {
-                                if (index < 2) {
+                                if (index >= 0 && index <= 2) {
                                     Wandmaker.SpawnConfig.setMissionType(index+1);
                                 }
                             }
@@ -131,7 +131,7 @@ public class RlyehText extends NPC {
         do {
             validPos = true;
             npc.pos = level.pointToCell(room.random());
-            if (npc.pos == level.entrance){
+            if (npc.pos == level.entrance || npc.pos == level.exit){
                 validPos = false;
             }
             for (Point door : room.connected.values()){

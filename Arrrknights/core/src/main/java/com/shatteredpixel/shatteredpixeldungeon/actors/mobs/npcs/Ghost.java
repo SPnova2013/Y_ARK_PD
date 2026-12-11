@@ -214,6 +214,8 @@ public class Ghost extends NPC {
 			armor = null;
 			enchant = null;
 			glyph = null;
+
+			SpawnConfig.reset();
 		}
 		
 		private static final String NODE		= "sadGhost";
@@ -227,12 +229,22 @@ public class Ghost extends NPC {
 		private static final String ARMOR		= "armor";
 		private static final String ENCHANT		= "enchant";
 		private static final String GLYPH		= "glyph";
+		private static final String DECIDED_DEPTH = "decidedDepth";
+		private static final String TIER_CHANCES  = "tierChances";
+		private static final String LEVEL_CHANCES = "levelChances";
 		
 		public static void storeInBundle( Bundle bundle ) {
 			
 			Bundle node = new Bundle();
 			
 			node.put( SPAWNED, spawned );
+			node.put( DECIDED_DEPTH, SpawnConfig.decidedDepth );
+			if (SpawnConfig.tierChances != null) {
+				node.put( TIER_CHANCES, SpawnConfig.tierChances );
+			}
+			if (SpawnConfig.levelChances != null) {
+				node.put( LEVEL_CHANCES, SpawnConfig.levelChances );
+			}
 			
 			if (spawned) {
 				
@@ -275,6 +287,12 @@ public class Ghost extends NPC {
 				}
 			} else {
 				reset();
+			}
+
+			if (!node.isNull()) {
+				SpawnConfig.decidedDepth = node.contains(DECIDED_DEPTH) ? node.getInt(DECIDED_DEPTH) : -1;
+				SpawnConfig.tierChances = node.contains(TIER_CHANCES) ? node.getFloatArray(TIER_CHANCES) : null;
+				SpawnConfig.levelChances = node.contains(LEVEL_CHANCES) ? node.getFloatArray(LEVEL_CHANCES) : null;
 			}
 		}
 		
