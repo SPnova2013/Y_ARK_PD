@@ -55,6 +55,8 @@ public class Statistics {
 	public static boolean frostNovaMap = false;
 	
 	public static boolean amuletObtained = false;
+	public static boolean momoiRewarded = false;
+	public static boolean geminiRewarded = false;
 
 	public static ArrayList<Class> drawn = new ArrayList<>();
 	
@@ -83,6 +85,8 @@ public class Statistics {
 		qualifiedForNoKilling = false;
 		
 		amuletObtained = false;
+		momoiRewarded = false;
+		geminiRewarded = false;
 
 		drawn.clear();
 	}
@@ -110,6 +114,8 @@ public class Statistics {
 	private static final String NO_KILLING_QUALIFIED	= "qualifiedForNoKilling";
 	
 	private static final String AMULET		= "amuletObtained";
+	private static final String MOMOI_REWARDED = "momoiRewarded";
+	private static final String GEMINI_REWARDED = "geminiRewarded";
 
 	private static final String FIRSTRUN		= "ver0_3_2firstrun";
 	private static final String DRAWN = "drawn";
@@ -137,6 +143,8 @@ public class Statistics {
 		bundle.put(NO_KILLING_QUALIFIED, qualifiedForNoKilling);
 		
 		bundle.put( AMULET,		amuletObtained );
+		bundle.put( MOMOI_REWARDED, momoiRewarded );
+		bundle.put( GEMINI_REWARDED, geminiRewarded );
 
 		bundle.put( FIRSTRUN,		ver0_3_2firstrun );
 		bundle.put(DRAWN, 		drawn.toArray(new Class[Statistics.drawn.size()]));
@@ -166,6 +174,8 @@ public class Statistics {
 		qualifiedForNoKilling = bundle.getBoolean( NO_KILLING_QUALIFIED );
 		
 		amuletObtained	= bundle.getBoolean( AMULET );
+		momoiRewarded	= bundle.getBoolean( MOMOI_REWARDED );
+		geminiRewarded	= bundle.getBoolean( GEMINI_REWARDED );
 		ver0_3_2firstrun	= bundle.getBoolean( FIRSTRUN );
 
 		drawn.clear();

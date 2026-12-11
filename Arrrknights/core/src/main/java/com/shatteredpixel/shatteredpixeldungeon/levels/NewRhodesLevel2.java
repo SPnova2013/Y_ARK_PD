@@ -14,6 +14,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Jessica;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_Gglow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_KotobaNaku;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_Lilith;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_Gemini;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_Momoi;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_Phantom;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.NPC_PhantomShadow;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Npc_Astesia;
@@ -197,6 +199,8 @@ public class NewRhodesLevel2 extends Level {
         NPC_Phantom.spawn(this, 3010);
         NPC_Gglow.spawn(this, 3964);
         RlyehText.spawn(this,4297);
+        NPC_Momoi.spawn(this, 3958);
+        NPC_Gemini.spawn(this, 3960);
 
         if (Random.Int(2) == 0) Npc_Astesia.spawn(this, 3004);
         else Npc_Astesia.spawn(this, 3218);
