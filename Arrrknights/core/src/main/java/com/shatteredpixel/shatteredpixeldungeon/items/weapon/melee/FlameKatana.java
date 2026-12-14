@@ -7,6 +7,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.BloodOath;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon;
@@ -112,9 +113,18 @@ public class FlameKatana extends MeleeWeapon {
 
     @Override
     public String status() {
+        if (Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.IRENE) {
+            return super.status();
+        }
         if (this.isIdentified()) return "" + killpoint;
-        else return null;}
+        else return null;
+    }
 
+    @Override
+    public String statusBottom() {
+        if (this.isIdentified() && Dungeon.hero != null && Dungeon.hero.heroClass == HeroClass.IRENE) return String.valueOf(killpoint);
+        else return null;
+    }
 
     private static final String KILL = "killpoint";
 
