@@ -128,6 +128,9 @@ public class Sword extends MeleeWeapon {
 				}
 				Invisibility.dispel();
 
+				if (!enemy.isAlive()) {
+					MeleeWeapon.onAbilityKill(hero, enemy);
+				}
 				hero.spendAndNext(hero.attackDelay());
 				afterAbilityUsed(hero);
 			}

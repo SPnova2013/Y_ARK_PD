@@ -55,6 +55,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.DrawingArt;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drowsy;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Foresight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Fury;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.GreaterHaste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Haste;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Heat;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
@@ -2485,7 +2486,6 @@ public class Hero extends Char {
         }
 
         if (step != -1) {
-
             if (subClassSet.contains(HeroSubClass.FREERUNNER)) {
                 Buff.affect(this, Momentum.class).gainStack();
             }
@@ -2506,7 +2506,11 @@ public class Hero extends Char {
             sprite.move(pos, step);
             move(step);
 
-            spend(1 / speed);
+            if (buff(GreaterHaste.class) != null){
+                buff(GreaterHaste.class).spendMove();
+                spend(0);
+            }
+            else spend(1 / speed);
             justMoved = true;
 
             search(false);
