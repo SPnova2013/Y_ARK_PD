@@ -76,7 +76,7 @@ public class DP27 extends GunWeapon {
             return;
         }
 
-        Ballistica bolt = new Ballistica(hero.pos, target, Ballistica.STOP_TARGET);
+        Ballistica bolt = new Ballistica(hero.pos, target, Ballistica.PROJECTILE);
         final int landing = bolt.collisionPos;
         if (landing == hero.pos) {
             GLog.w(Messages.get(this, "bad_target"));
