@@ -845,7 +845,6 @@ public enum Talent {
 		}
 		if (hero.hasTalent(INQUISITOR_MEAL)){
 			int pts = hero.pointsInTalent(INQUISITOR_MEAL);
-			// +1: 下2次攻击+2伤害, +2: 下3次攻击+3伤害
 			Buff.affect(hero, InquisitorMealBuff.class).set(1 + pts, 1 + pts);
 		}
 		if (hero.hasTalent(FOCUSED_MEAL)){
