@@ -250,7 +250,7 @@ public class MeleeWeapon extends Weapon {
 		if (hero.hasTalent(Talent.PRECISE_ASSAULT)) {
 			Buff.prolong(hero, Talent.PreciseAssaultTracker.class, 5f);
 		}
-		if (hero.hasTalent(Talent.JUDGEMENT_FIRE)) {
+		if (hero.hasTalent(Talent.JUDGEMENT_FIRE) && target != null) {
 			Buff.prolong(target, DebuffLevitate.class, DebuffLevitate.DURATION);
 		}
 		charger.lastAbilityWeapon = this;
