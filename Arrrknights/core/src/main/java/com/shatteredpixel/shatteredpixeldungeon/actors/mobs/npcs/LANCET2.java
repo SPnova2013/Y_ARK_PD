@@ -5,12 +5,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.ArmorUpKit;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.Help_LancetSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.NPC_AstesiaSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.NPC_jessicatSprite;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.watabou.utils.Random;
 
 public class LANCET2 extends NPC {
     {

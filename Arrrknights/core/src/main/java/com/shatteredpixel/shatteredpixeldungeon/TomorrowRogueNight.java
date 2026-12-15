@@ -26,17 +26,13 @@ import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.WelcomeScene;
 import com.shatteredpixel.shatteredpixeldungeon.utils.ActorLogger;
 import com.shatteredpixel.shatteredpixeldungeon.utils.ItemLogger;
-import com.shatteredpixel.shatteredpixeldungeon.utils.Logger;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Music;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.DeviceCompat;
 import com.watabou.utils.PlatformSupport;
 
-import java.util.ArrayList;
 import java.util.List;
-
-import javax.swing.plaf.synth.SynthTextAreaUI;
 
 public class TomorrowRogueNight extends Game {
 

@@ -1,18 +1,10 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs;
 
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.DobermannSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.Dobermann_shadowSprite;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndEazyMode;
-import com.watabou.noosa.Game;
-import com.watabou.utils.Callback;
 
 public class Dobermann extends NPC {
     {

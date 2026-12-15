@@ -2,11 +2,9 @@ package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.GamesInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.AutoSaveManager;
-import com.shatteredpixel.shatteredpixeldungeon.utils.AutoSaveManager.Slot;
 import com.watabou.noosa.Game;
 
 import java.text.SimpleDateFormat;

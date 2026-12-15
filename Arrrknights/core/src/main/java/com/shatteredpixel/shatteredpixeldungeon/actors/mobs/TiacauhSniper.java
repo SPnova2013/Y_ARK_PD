@@ -4,11 +4,8 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silence;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.Striker_EliteSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.Tiacauh_ImpalerSprite;
-import com.watabou.utils.Random;
 
 public class TiacauhSniper extends TiacauhLancer {
     {

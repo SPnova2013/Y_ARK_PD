@@ -10,7 +10,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silence;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.AirborneSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.UrsusCrossbowmanSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.PathFinder;

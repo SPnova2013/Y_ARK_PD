@@ -12,8 +12,6 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
-import java.awt.Dialog;
-
 public class SuperAdvanceguard extends Runestone {
     private static ItemSprite.Glowing COL = new ItemSprite.Glowing( 0xE6E6FA );
     {

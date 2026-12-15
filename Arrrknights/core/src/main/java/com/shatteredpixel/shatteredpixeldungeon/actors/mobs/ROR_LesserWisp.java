@@ -1,22 +1,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
-import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silence;
-import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
-import com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
 import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.A_master2Sprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.BugSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.HaundSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ROR_LesserWispSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.SarkazSniperSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ThrowerSprite;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.Tiacauh_warriorSprite;
-import com.watabou.utils.PathFinder;
 import com.watabou.utils.Random;
 
 public class ROR_LesserWisp extends Mob {

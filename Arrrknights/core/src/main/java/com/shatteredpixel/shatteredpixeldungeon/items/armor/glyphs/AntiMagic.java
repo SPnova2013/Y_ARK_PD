@@ -34,7 +34,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM100;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Pompeii;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman;
-import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TheBigUglyThing;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TiacauhRitualist;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.TiacauhShaman;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock;

@@ -24,7 +24,6 @@ package com.shatteredpixel.shatteredpixeldungeon.tiles;
 import static com.shatteredpixel.shatteredpixeldungeon.Dungeon.level;
 
 import com.badlogic.gdx.graphics.Pixmap;
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.SPDSettings;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.watabou.gltextures.SmartTexture;

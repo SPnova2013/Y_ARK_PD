@@ -1,12 +1,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.NewGameItem;
 
 
-import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-
-import java.util.ArrayList;
 
 // 1-2
 public class SpriteConvert1 extends Item {

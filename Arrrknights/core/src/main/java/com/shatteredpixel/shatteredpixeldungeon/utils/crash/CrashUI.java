@@ -1,7 +1,6 @@
 package com.shatteredpixel.shatteredpixeldungeon.utils.crash;
 
 import com.shatteredpixel.shatteredpixeldungeon.utils.crash.bundle.CrashReport;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.Scene;
 import com.watabou.utils.DeviceCompat;

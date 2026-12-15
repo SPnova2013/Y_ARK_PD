@@ -1,7 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.utils;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
-
 import java.util.HashMap;
 import java.util.Map;
 

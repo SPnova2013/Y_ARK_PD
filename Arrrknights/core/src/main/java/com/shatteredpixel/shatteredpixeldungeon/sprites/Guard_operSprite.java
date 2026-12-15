@@ -22,9 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShaftParticle;
-import com.watabou.glwrap.Blending;
 import com.watabou.noosa.TextureFilm;
 
 public class Guard_operSprite extends MobSprite {

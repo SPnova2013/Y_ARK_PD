@@ -1,12 +1,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silence;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ceylon;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.InfantrySprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.Siesta_InfantrySprite;
-import com.watabou.utils.Random;
 
 // 화람지심 보병
 public class Infantry extends Mob {

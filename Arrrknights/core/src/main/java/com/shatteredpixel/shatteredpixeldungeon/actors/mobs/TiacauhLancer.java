@@ -4,10 +4,7 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Silence;
-import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.StrikerSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.Tiacauh_lancerSprite;
-import com.watabou.utils.Random;
 
 public class TiacauhLancer extends Mob {
     {

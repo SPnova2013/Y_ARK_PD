@@ -6,8 +6,6 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
-import java.util.function.DoubleUnaryOperator;
-
 public class TopazBrooch extends ROR2item{
     {
         tier = 1;

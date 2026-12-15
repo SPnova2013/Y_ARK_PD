@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.utils.crash.bundle.CrashReport;
 import com.watabou.noosa.Game;
-import com.watabou.utils.DeviceCompat;
 
 import java.util.concurrent.atomic.AtomicReference;
 

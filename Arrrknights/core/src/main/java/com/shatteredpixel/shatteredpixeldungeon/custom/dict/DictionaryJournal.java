@@ -1,6 +1,5 @@
 package com.shatteredpixel.shatteredpixeldungeon.custom.dict;
 
-import com.shatteredpixel.shatteredpixeldungeon.effects.particles.WebParticle;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 import java.util.Collection;

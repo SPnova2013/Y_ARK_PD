@@ -1,13 +1,9 @@
 package com.shatteredpixel.shatteredpixeldungeon.items.weapon.chimera;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfAssassin;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
-import com.watabou.utils.Bundle;
-import com.watabou.utils.Random;
 
 public class Assault extends Weapon.Chimera{
     @Override

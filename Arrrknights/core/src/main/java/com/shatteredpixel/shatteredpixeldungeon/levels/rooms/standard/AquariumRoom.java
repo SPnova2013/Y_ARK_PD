@@ -24,8 +24,6 @@ package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard;
 import static com.shatteredpixel.shatteredpixeldungeon.levels.Level.setVictoryLapBonus;
 
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
-import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hex;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Piranha;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
