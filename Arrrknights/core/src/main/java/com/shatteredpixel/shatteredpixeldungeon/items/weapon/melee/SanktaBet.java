@@ -2,15 +2,22 @@ package com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.CellEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Invisibility;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.BlastParticle;
+import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation;
+import com.shatteredpixel.shatteredpixeldungeon.mechanics.Ballistica;
+import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.BArray;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.audio.Sample;
 import com.watabou.utils.PathFinder;
@@ -38,6 +45,64 @@ public class SanktaBet extends MeleeWeapon {
     public int max(int lvl) {
         return  4*(tier+1) +   //20 + 5
                 lvl*(tier+1); }
+
+    //战术翻滚: a short roll, over anything that is not a wall, then a quick reload
+    public static final int ABILITY_RANGE = 2;
+
+    @Override
+    public String targetingPrompt() {
+        return Messages.get(this, "prompt");
+    }
+
+    @Override
+    public String abilityInfo() {
+        return Messages.get(this, "ability_desc", ABILITY_RANGE);
+    }
+
+    @Override
+    protected void duelistAbility(Hero hero, Integer target) {
+        if (target == null || target == hero.pos) {
+            return;
+        }
+        if (Dungeon.level.distance(hero.pos, target) > ABILITY_RANGE) {
+            GLog.w(Messages.get(this, "bad_target"));
+            return;
+        }
+        if (!Dungeon.level.heroFOV[target] || Dungeon.level.solid[target]
+                || Dungeon.level.pit[target]
+                || !Dungeon.level.passable[target]
+                || Actor.findChar(target) != null) {
+            GLog.w(Messages.get(this, "bad_target"));
+            return;
+        }
+
+        //anything on the way is vaulted over, only walls stop the roll
+        Ballistica path = new Ballistica(hero.pos, target, Ballistica.WONT_STOP);
+        for (int i = 1; i <= 2; i++) {
+            if (Dungeon.level.solid[path.path.get(i)]) {
+                GLog.w(Messages.get(this, "bad_target"));
+                return;
+            }
+        }
+
+        hero.belongings.abilityWeapon = this;
+        beforeAbilityUsed(hero, null);
+
+        ScrollOfTeleportation.appear(hero, target);
+        Dungeon.level.occupyCell(hero);
+        Dungeon.observe();
+        GameScene.updateFog();
+
+        //the roll ends in a reload
+        Sample.INSTANCE.play(Assets.Sounds.RELOAD);
+        charge = 0;
+        hero.sprite.operate(hero.pos);
+        updateQuickslot();
+        Invisibility.dispel();
+
+        afterAbilityUsed(hero);
+        //no spendAndNext here on purpose, the roll costs no turn
+    }
 
     @Override
     public ArrayList<String> actions(Hero hero) {
