@@ -37,6 +37,7 @@ import com.shatteredpixel.shatteredpixeldungeon.services.news.News;
 import com.shatteredpixel.shatteredpixeldungeon.services.news.NewsImpl;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.UpdateImpl;
 import com.shatteredpixel.shatteredpixeldungeon.services.updates.Updates;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.shatteredpixel.shatteredpixeldungeon.utils.crash.CrashCenter;
 import com.shatteredpixel.shatteredpixeldungeon.utils.crash.CrashWrappingListener;
 import com.watabou.noosa.Game;
@@ -112,6 +113,16 @@ public class AndroidGame extends AndroidApplication {
 		
 		support.updateSystemUI();
 
+		CrashCenter.setExternalReporter((report, t) -> {
+			FirebaseCrashlytics crashlytics = FirebaseCrashlytics.getInstance();
+			if (report != null) {
+				if (report.source != null) crashlytics.setCustomKey("crash_source", report.source.name());
+				if (report.threadName != null) crashlytics.setCustomKey("crash_thread", report.threadName);
+				crashlytics.setCustomKey("dungeon_seed", report.dungeonSeed);
+				crashlytics.setCustomKey("dungeon_challenges", report.dungeonChallenges);
+			}
+			crashlytics.recordException(t);
+		});
 		CrashCenter.installUncaughtHandler();
 		initialize(new CrashWrappingListener(new TomorrowRogueNight(support)), config);
 	}

@@ -11,8 +11,17 @@ public final class CrashCenter {
 
     private CrashCenter() {}
 
+    public interface ExternalReporter {
+        void report(CrashReport report, Throwable t);
+    }
+
     private static final AtomicReference<CrashReport> pending = new AtomicReference<>(null);
     private static volatile boolean gdxReady;
+    private static volatile ExternalReporter externalReporter;
+
+    public static void setExternalReporter(ExternalReporter reporter) {
+        externalReporter = reporter;
+    }
 
     public static void installUncaughtHandler() {
         Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
@@ -64,6 +73,13 @@ public final class CrashCenter {
             if (Gdx.files != null) {
                 CrashStore.saveLast(r);
                 CrashStore.saveHistory(r);
+            }
+        } catch (Throwable ignored) {}
+
+        try {
+            ExternalReporter reporter = externalReporter;
+            if (reporter != null && t != null) {
+                reporter.report(r, t);
             }
         } catch (Throwable ignored) {}
 
