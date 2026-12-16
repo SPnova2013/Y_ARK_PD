@@ -59,6 +59,10 @@ public class Dirk extends MeleeWeapon {
 	public static final float ABILITY_STATUS_DURATION = 3f;
 
 	@Override
+	protected int baseChargeUse(Hero hero, Char target) {
+		return 2;
+	}
+	@Override
 	public String targetingPrompt() {
 		return Messages.get(this, "prompt");
 	}
