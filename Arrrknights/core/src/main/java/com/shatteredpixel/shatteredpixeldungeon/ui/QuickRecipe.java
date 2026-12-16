@@ -94,6 +94,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.spells.WildEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
+import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.NormalMagazine;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.missiles.UpMagazine;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -117,6 +118,7 @@ import java.util.Arrays;
 public class QuickRecipe extends Component {
 	
 	private ArrayList<Item> ingredients;
+	private final Recipe recipe;
 	
 	private ArrayList<ItemSlot> inputs;
 	private QuickRecipe.arrow arrow;
@@ -128,6 +130,7 @@ public class QuickRecipe extends Component {
 	
 	public QuickRecipe(Recipe r, ArrayList<Item> inputs, final Item output) {
 		
+		recipe = r;
 		ingredients = inputs;
 		int cost = r.cost(inputs);
 		boolean hasInputs = true;
@@ -150,7 +153,7 @@ public class QuickRecipe extends Component {
 			int quantity = 0;
 			for (Item sim : similar) {
 				//if we are looking for a specific item, it must be IDed
-				if (sim.getClass() != in.getClass() || sim.isIdentified()) quantity += sim.quantity();
+				if (Recipe.usableInRecipe(sim) && (sim.getClass() != in.getClass() || sim.isIdentified())) quantity += sim.quantity();
 			}
 			
 			if (quantity < in.quantity()) {
@@ -269,7 +272,7 @@ public class QuickRecipe extends Component {
 				}
 			}
 			
-			((AlchemyScene) TomorrowRogueNight.scene()).populate(ingredients, Dungeon.hero.belongings);
+			((AlchemyScene) TomorrowRogueNight.scene()).populate(ingredients, Dungeon.hero.belongings, recipe);
 		}
 		
 		public void hardlightText(int color ){
@@ -382,7 +385,7 @@ public class QuickRecipe extends Component {
 				r = new ExoticPotion.PotionToExotic();
 				for (Class<?> cls : Generator.Category.POTION.classes){
 					Potion pot = (Potion) Reflection.newInstance(cls);
-					ArrayList<Item> in = new ArrayList<>(Arrays.asList(pot, new Plant.Seed.PlaceHolder().quantity(2)));
+					ArrayList<Item> in = new ArrayList<>(Arrays.asList(pot));
 					result.add(new QuickRecipe( r, in, r.sampleOutput(in)));
 				}
 				return result;
@@ -390,26 +393,29 @@ public class QuickRecipe extends Component {
 				r = new ExoticScroll.ScrollToExotic();
 				for (Class<?> cls : Generator.Category.SCROLL.classes){
 					Scroll scroll = (Scroll) Reflection.newInstance(cls);
-					ArrayList<Item> in = new ArrayList<>(Arrays.asList(scroll, new Runestone.PlaceHolder().quantity(2)));
+					ArrayList<Item> in = new ArrayList<>(Arrays.asList(scroll));
 					result.add(new QuickRecipe( r, in, r.sampleOutput(in)));
 				}
 				result.add(new QuickRecipe(new ScrollOfWarp.Recipe()));
 				return result;
 			case 6:
 				result.add(new QuickRecipe(new AlchemicalCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Potion.PlaceHolder(), new Plant.Seed.PlaceHolder())), new AlchemicalCatalyst()));
-				result.add(new QuickRecipe(new AlchemicalCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Potion.PlaceHolder(), new Runestone.PlaceHolder())), new AlchemicalCatalyst()));
 				result.add(null);
 				result.add(null);
 				result.add(new QuickRecipe(new ArcaneCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Scroll.PlaceHolder(), new Runestone.PlaceHolder())), new ArcaneCatalyst()));
-				result.add(new QuickRecipe(new ArcaneCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Scroll.PlaceHolder(), new Plant.Seed.PlaceHolder())), new ArcaneCatalyst()));
 				result.add(null);
 				result.add(null);
-				result.add(new QuickRecipe(new ForceCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Weapon.PlaceHolder(), new ArcaneCatalyst())), new ForceCatalyst()));
+				result.add(new QuickRecipe(new ForceCatalyst.Recipe(), new ArrayList<>(Arrays.asList(new Weapon.PlaceHolder() {
+					@Override
+					public boolean isSimilar(Item item) {
+						return item instanceof MeleeWeapon && !item.isEquipped(Dungeon.hero);
+					}
+				})), new ForceCatalyst()));
 				result.add(new QuickRecipe(new ChaosCatalyst.Recipe()));
 				result.add(new QuickRecipe(new SakuraProof.Recipe()));
 				result.add(null);
-				result.add(new QuickRecipe(new StaffKit.Recipe(), new ArrayList<>(Arrays.asList(new Wand.PlaceHolder(), new ArcaneCatalyst())), new StaffKit()));
-				result.add(new QuickRecipe(new StaffKit.Recipe(), new ArrayList<>(Arrays.asList(new MetalShard(), new ArcaneCatalyst())), new StaffKit()));
+				result.add(new QuickRecipe(new StaffKit.Recipe(), new ArrayList<>(Arrays.asList(new Wand.PlaceHolder())), new StaffKit()));
+				result.add(new QuickRecipe(new StaffKit.Recipe(), new ArrayList<>(Arrays.asList(new MetalShard())), new StaffKit()));
 				return result;
 			case 7:
 				result.add(new QuickRecipe(new CausticBrew.Recipe()));
@@ -446,7 +452,7 @@ public class QuickRecipe extends Component {
 				result.add(new QuickRecipe(new CurseSolidifying.Recipe()));
 				result.add(new QuickRecipe(new CurseInfusion.Recipe()));
 				result.add(new QuickRecipe(new MagicalInfusion.Recipe()));
-				result.add(new QuickRecipe(new Alchemize.Recipe()));
+				result.add(new QuickRecipe(new Alchemize.Recipe(), new ArrayList<>(Arrays.asList(new Plant.Seed.PlaceHolder(), new Runestone.PlaceHolder())), new Alchemize().quantity(Alchemize.Recipe.OUT_QUANTITY)));
 				result.add(new QuickRecipe(new Recycle.Recipe()));
 				result.add(new QuickRecipe(new BlastSpell.Recipe()));
 				result.add(new QuickRecipe(new OathofFire.Recipe()));
@@ -454,7 +460,7 @@ public class QuickRecipe extends Component {
 				result.add(new QuickRecipe(new Avantgardeform.Recipe()));
 				result.add(null);
 				result.add(null);
-				result.add(new QuickRecipe(new InstantRecharge.Recipe(), new ArrayList<>(Arrays.asList(new Wand.PlaceHolder(), new AlchemicalCatalyst())), new InstantRecharge().quantity(2)));
+				result.add(new QuickRecipe(new InstantRecharge.Recipe(), new ArrayList<>(Arrays.asList(new Wand.PlaceHolder())), new InstantRecharge().quantity(2)));
 				return result;
 		}
 	}

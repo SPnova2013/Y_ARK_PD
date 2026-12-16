@@ -51,4 +51,10 @@ public class PotionOfStrength extends Potion {
 	public int value() {
 		return isKnown() ? 50 * quantity : super.value();
 	}
+
+	@Override
+	public int energyVal() {
+		return isKnown() ? 10 * quantity : super.energyVal();
+	}
+
 }

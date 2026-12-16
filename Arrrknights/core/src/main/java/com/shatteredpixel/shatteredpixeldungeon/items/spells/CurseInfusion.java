@@ -91,11 +91,17 @@ public class CurseInfusion extends InventorySpell {
 			inputs =  new Class[]{ScrollOfRemoveCurse.class, MetalShard.class};
 			inQuantity = new int[]{1, 1};
 			
-			cost = 4;
+			cost = 6;
 			
 			output = CurseInfusion.class;
-			outQuantity = 3;
+			outQuantity = 4;
 		}
 		
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity / 4;
+	}
+
 }

@@ -26,7 +26,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.exotic.ExoticPotion;
-import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.Random;
@@ -93,7 +92,7 @@ public class AlchemicalCatalyst extends Potion {
 			boolean secondary = false;
 			
 			for (Item i : ingredients){
-				if (i instanceof Plant.Seed || i instanceof Runestone){
+				if (i instanceof Plant.Seed){
 					secondary = true;
 				//if it is a regular or exotic potion
 				} else if (ExoticPotion.regToExo.containsKey(i.getClass())
@@ -107,13 +106,6 @@ public class AlchemicalCatalyst extends Potion {
 		
 		@Override
 		public int cost(ArrayList<Item> ingredients) {
-			for (Item i : ingredients){
-				if (i instanceof Plant.Seed){
-					return 1;
-				} else if (i instanceof Runestone){
-					return 2;
-				}
-			}
 			return 1;
 		}
 		
@@ -132,5 +124,10 @@ public class AlchemicalCatalyst extends Potion {
 			return new AlchemicalCatalyst();
 		}
 	}
-	
+
+	@Override
+	public int energyVal() {
+		return Recipe.CATALYST_ENERGY * quantity;
+	}
+
 }

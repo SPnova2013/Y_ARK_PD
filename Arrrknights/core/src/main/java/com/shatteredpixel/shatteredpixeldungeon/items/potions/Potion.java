@@ -583,4 +583,10 @@ public class Potion extends Item {
 			};
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return 6 * quantity;
+	}
+
 }

@@ -22,6 +22,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.watabou.gltextures.SmartTexture;
+import com.watabou.gltextures.TextureCache;
 import com.watabou.noosa.TextureFilm;
 
 public class ItemSpriteSheet {
@@ -34,6 +36,18 @@ public class ItemSpriteSheet {
 	private static int xy(int x, int y){
 		x -= 1; y -= 1;
 		return x + WIDTH*y;
+	}
+
+	private static boolean hasArtwork(int item) {
+		SmartTexture sheet = TextureCache.get(Assets.Sprites.ITEMS);
+		int left = (item % WIDTH) * SIZE;
+		int top = (item / WIDTH) * SIZE;
+		for (int y = top; y < top + SIZE; y++) {
+			for (int x = left; x < left + SIZE; x++) {
+				if ((sheet.getPixel(x, y) & 0xFF) != 0) return true;
+			}
+		}
+		return false;
 	}
 
 	private static void assignItemRect( int item, int width, int height ){
@@ -907,6 +921,8 @@ public class ItemSpriteSheet {
 	public static final int WALKIE   = QUEST+20;
 	public static final int MUSH   = QUEST+21;
 	public static final int BARRI   = QUEST+22;
+	// Column 24, row 30. Fall back to the glowing shard until the cell is painted.
+	public static final int ENERGY_CRYSTAL = hasArtwork(QUEST + 23) ? QUEST + 23 : SHARD;
 	static{
 		assignItemRect(SKULL,   16, 16);
 		assignItemRect(DUST,    16, 16);

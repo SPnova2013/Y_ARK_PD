@@ -25,18 +25,15 @@ import static com.shatteredpixel.shatteredpixeldungeon.items.ror2items.LightFlux
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
-import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.shatteredpixel.shatteredpixeldungeon.items.rings.RingOfEnergy;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.AlchemyScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
-import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
 import com.watabou.noosa.Game;
 import com.watabou.utils.Bundle;
-import com.watabou.utils.GameMath;
 
 import java.util.ArrayList;
 
@@ -53,9 +50,9 @@ public class AlchemistsToolkit extends Artifact {
 		chargeCap = 100;
 	}
 
+	public static final String AC_ENERGIZE = "ENERGIZE";
 	public static final String AC_BREW = "BREW";
 	
-	protected WndBag.Mode mode = WndBag.Mode.POTION;
 	
 	private boolean alchemyReady = false;
 
@@ -64,6 +61,7 @@ public class AlchemistsToolkit extends Artifact {
 		ArrayList<String> actions = super.actions( hero );
 		if (isEquipped( hero ) && !cursed)
 			actions.add(AC_BREW);
+		if (isEquipped(hero) && !cursed && level() < levelCap) actions.add(AC_ENERGIZE);
 		return actions;
 	}
 
@@ -72,14 +70,30 @@ public class AlchemistsToolkit extends Artifact {
 
 		super.execute(hero, action);
 
-		if (action.equals(AC_BREW)){
+		if (action.equals(AC_ENERGIZE) && isEquipped(hero) && !cursed && level() < levelCap) {
+			if (Dungeon.energy < 6) {
+				GLog.w(Messages.get(this, "need_energy"));
+				return;
+			}
+			GameScene.show(new WndOptions(name(), Messages.get(this, "upgrade_hint"),
+					Messages.get(this, "ac_energize"), Messages.get(this, "cancel")) {
+				@Override
+				protected void onSelect(int index) {
+					if (index == 0 && Dungeon.energy >= 6 && level() < levelCap) {
+						Dungeon.energy -= 6;
+						upgrade();
+						updateQuickslot();
+					}
+				}
+			});
+		} else if (action.equals(AC_BREW)){
 			if (!isEquipped(hero))                                          GLog.i( Messages.get(this, "need_to_equip") );
 			else if (cursed)                                                GLog.w( Messages.get(this, "cursed") );
 			else if (!alchemyReady)                                         GLog.i( Messages.get(this, "not_ready") );
 			else if (hero.visibleEnemies() > hero.mindVisionEnemies.size()) GLog.i( Messages.get(this, "enemy_near") );
 			else {
 				
-				AlchemyScene.setProvider(hero.buff(kitEnergy.class));
+				AlchemyScene.setToolkit(this);
 				Game.switchScene(AlchemyScene.class);
 			}
 			
@@ -103,33 +117,15 @@ public class AlchemistsToolkit extends Artifact {
 		}
 	}
 	
-	public void absorbEnergy( int energy ){
-		
-		exp += energy;
-		while (exp >= 10 && level() < levelCap){
-			upgrade();
-			exp -= 10;
-		}
-		if (level() == levelCap){
-			partialCharge += exp;
-			energy -= exp;
-			exp = 0;
-		}
-		
-		partialCharge += energy/3f;
-		while (partialCharge >= 1){
-			
-			partialCharge -= 1;
-			charge++;
-			
-			if (charge >= chargeCap){
-				charge = chargeCap;
-				partialCharge = 0;
-				break;
-			}
-		}
+	public int availableEnergy() {
+		return charge;
+	}
+
+	public int consumeEnergy(int amount) {
+		int used = Math.min(amount, charge);
+		charge -= used;
 		updateQuickslot();
-		
+		return amount - used;
 	}
 
 	@Override
@@ -169,7 +165,7 @@ public class AlchemistsToolkit extends Artifact {
 		alchemyReady = bundle.getBoolean(READY);
 	}
 	
-	public class kitEnergy extends ArtifactBuff implements AlchemyScene.AlchemyProvider {
+	public class kitEnergy extends ArtifactBuff {
 		
 		public void gainCharge(float levelPortion) {
 			alchemyReady = true;
@@ -178,16 +174,11 @@ public class AlchemistsToolkit extends Artifact {
 			
 			if (charge < chargeCap) {
 				
-				//generates 2 energy every hero level, +0.1 energy per toolkit level
-				//to a max of 12 energy per hero level
-				//This means that energy absorbed into the kit is recovered in 6.67 hero levels (as 33% of input energy is kept)
-				//exp towards toolkit levels is included here
-				float effectiveLevel = GameMath.gate(0, level() + exp/10f, 10);
-				float chargeGain = (2 + (1f * effectiveLevel)) * levelPortion;
+				float chargeGain = (2 + level()) * levelPortion;
 				chargeGain *= RingOfEnergy.artifactChargeMultiplier(target)*LFPChargeMultiplier();
 				partialCharge += chargeGain;
 				
-				//charge is in increments of 1/10 max hunger value.
+				// Keep fractional energy for the next experience gain.
 				while (partialCharge >= 1) {
 					charge++;
 					partialCharge -= 1;
@@ -203,56 +194,5 @@ public class AlchemistsToolkit extends Artifact {
 				partialCharge = 0;
 		}
 		
-		@Override
-		public int getEnergy() {
-			return charge;
-		}
-		
-		@Override
-		public void spendEnergy(int reduction) {
-			charge = Math.max(0, charge - reduction);
-			Talent.onArtifactUsed(Dungeon.hero);
-		}
 	}
-	
-	public static class upgradeKit extends Recipe {
-		
-		@Override
-		public boolean testIngredients(ArrayList<Item> ingredients) {
-			return ingredients.get(0) instanceof AlchemistsToolkit
-					&& !AlchemyScene.providerIsToolkit();
-		}
-		
-		private static int lastCost;
-		
-		@Override
-		public int cost(ArrayList<Item> ingredients) {
-			return lastCost = Math.max(1, AlchemyScene.availableEnergy());
-		}
-		
-		@Override
-		public Item brew(ArrayList<Item> ingredients) {
-			AlchemistsToolkit existing = (AlchemistsToolkit) ingredients.get(0);
-			
-			existing.absorbEnergy(lastCost);
-			
-			return existing;
-		}
-		
-		@Override
-		public Item sampleOutput(ArrayList<Item> ingredients) {
-			AlchemistsToolkit sample = new AlchemistsToolkit();
-			sample.identify();
-			
-			AlchemistsToolkit existing = (AlchemistsToolkit) ingredients.get(0);
-			
-			sample.charge = existing.charge;
-			sample.partialCharge = existing.partialCharge;
-			sample.exp = existing.exp;
-			sample.level(existing.level());
-			sample.absorbEnergy(AlchemyScene.availableEnergy());
-			return sample;
-		}
-	}
-
 }

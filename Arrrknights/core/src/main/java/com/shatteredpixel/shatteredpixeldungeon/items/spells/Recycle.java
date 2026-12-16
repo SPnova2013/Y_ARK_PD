@@ -95,14 +95,20 @@ public class Recycle extends InventorySpell {
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfTransmutation.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfTransmutation.class};
+			inQuantity = new int[]{1};
 			
-			cost = 6;
+			cost = 12;
 			
 			output = Recycle.class;
-			outQuantity = 15;
+			outQuantity = 12;
 		}
 		
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity / 12;
+	}
+
 }

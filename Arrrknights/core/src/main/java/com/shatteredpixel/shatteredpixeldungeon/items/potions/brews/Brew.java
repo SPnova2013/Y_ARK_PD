@@ -55,4 +55,9 @@ public abstract class Brew extends Potion {
 		return true;
 	}
 
+	@Override
+	public int energyVal() {
+		return 12 * quantity;
+	}
+
 }

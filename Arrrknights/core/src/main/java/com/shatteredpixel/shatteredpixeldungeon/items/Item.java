@@ -738,4 +738,18 @@ public class Item implements Bundlable {
 			return Messages.get(Item.class, "prompt");
 		}
 	};
+
+	public int energyVal() {
+		return 0;
+	}
+
+	// Only inventory items with a positive yield can be consumed.
+	public final boolean energize(boolean all) {
+		Bag bag = Dungeon.hero.belongings.backpack;
+		if (quantity <= 0 || !bag.contains(this) || energyVal() < (all ? 1 : quantity)) return false;
+		Item consumed = all ? detachAll(bag) : detach(bag);
+		if (consumed == null) return false;
+		Dungeon.energy += consumed.energyVal();
+		return true;
+	}
 }

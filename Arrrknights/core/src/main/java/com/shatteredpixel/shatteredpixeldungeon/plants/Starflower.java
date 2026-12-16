@@ -55,7 +55,12 @@ public class Starflower extends Plant {
 
 			plantClass = Starflower.class;
 		}
-		
+
+		@Override
+		public int energyVal() {
+			return 3 * quantity;
+		}
+
 		@Override
 		public int value() {
 			return 30 * quantity;

@@ -32,4 +32,10 @@ public abstract class Elixir extends Potion {
 	public boolean isKnown() {
 		return true;
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity;
+	}
+
 }

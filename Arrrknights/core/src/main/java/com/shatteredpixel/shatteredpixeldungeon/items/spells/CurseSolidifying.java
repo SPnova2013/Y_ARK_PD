@@ -36,9 +36,9 @@ public class CurseSolidifying extends InventorySpell{
     public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 
         {
-            inputs =  new Class[]{ScrollOfRemoveCurse.class, ArcaneCatalyst.class};
-            inQuantity = new int[]{1, 1};
-            cost = 4;
+            inputs =  new Class[]{ScrollOfRemoveCurse.class};
+            inQuantity = new int[]{1};
+            cost = 4 + CATALYST_ENERGY;
             output = CurseSolidifying.class;
             outQuantity = 1;
         }

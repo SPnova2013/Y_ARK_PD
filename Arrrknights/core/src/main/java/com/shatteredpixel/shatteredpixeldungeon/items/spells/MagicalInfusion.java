@@ -133,4 +133,10 @@ public class MagicalInfusion extends InventorySpell {
 		}
 
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity;
+	}
+
 }

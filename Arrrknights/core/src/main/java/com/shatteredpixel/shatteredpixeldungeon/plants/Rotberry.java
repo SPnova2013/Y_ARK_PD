@@ -76,7 +76,12 @@ public class Rotberry extends Plant {
 
 			unique = true;
 		}
-		
+
+		@Override
+		public int energyVal() {
+			return 3 * quantity;
+		}
+
 		@Override
 		public int value() {
 			return 30 * quantity;

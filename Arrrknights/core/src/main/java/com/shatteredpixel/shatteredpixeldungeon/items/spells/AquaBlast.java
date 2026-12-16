@@ -72,14 +72,20 @@ public class AquaBlast extends TargetedSpell {
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfStormClouds.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfStormClouds.class};
+			inQuantity = new int[]{1};
 			
-			cost = 4;
+			cost = 8;
 			
 			output = AquaBlast.class;
-			outQuantity = 12;
+			outQuantity = 8;
 		}
 		
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity / 8;
+	}
+
 }

@@ -31,23 +31,14 @@ public class ForceCatalyst extends Spell {
 
         @Override
         public boolean testIngredients(ArrayList<Item> ingredients) {
-            boolean weapon = false;
-            boolean Arcane = false;
-            for (Item i : ingredients){
-                if (i instanceof MeleeWeapon){
-                    weapon = true;
-                    //if it is a regular or exotic potion
-                } else if (i instanceof ArcaneCatalyst) {
-                    Arcane = true;
-                }
-            }
-
-            return weapon && Arcane;
+            if (ingredients.size() != 1) return false;
+            Item item = ingredients.get(0);
+            return item instanceof MeleeWeapon;
         }
 
         @Override
         public int cost(ArrayList<Item> ingredients) {
-            return 1;
+            return 1 + CATALYST_ENERGY;
         }
 
         @Override

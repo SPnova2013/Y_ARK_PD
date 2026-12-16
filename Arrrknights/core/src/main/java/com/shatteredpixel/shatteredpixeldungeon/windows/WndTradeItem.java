@@ -230,12 +230,12 @@ public class WndTradeItem extends WndInfoItem {
 		}
 	}
 	
-	private void sell( Item item ) {
+	public static boolean sell( Item item ) {
 		
 		Hero hero = Dungeon.hero;
 		
 		if (item.isEquipped( hero ) && !((EquipableItem)item).doUnequip( hero, false )) {
-			return;
+			return false;
 		}
 		item.detachAll( hero.belongings.backpack );
 
@@ -243,12 +243,13 @@ public class WndTradeItem extends WndInfoItem {
 		hero.spend(-hero.cooldown());
 
 		new Gold( item.value() ).doPickUp( hero );
+		return true;
 	}
 	
-	private void sellOne( Item item ) {
+	public static boolean sellOne( Item item ) {
 		
 		if (item.quantity() <= 1) {
-			sell( item );
+			return sell( item );
 		} else {
 			
 			Hero hero = Dungeon.hero;
@@ -259,6 +260,7 @@ public class WndTradeItem extends WndInfoItem {
 			hero.spend(-hero.cooldown());
 
 			new Gold( item.value() ).doPickUp( hero );
+			return true;
 		}
 	}
 	

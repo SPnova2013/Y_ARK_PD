@@ -152,4 +152,10 @@ public class StoneOfAugmentation extends InventoryStone {
 			super.onBackPressed();
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return 5 * quantity;
+	}
+
 }

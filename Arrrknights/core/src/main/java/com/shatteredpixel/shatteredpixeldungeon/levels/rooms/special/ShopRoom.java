@@ -27,6 +27,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.items.Ankh;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.Alchemize;
 import com.shatteredpixel.shatteredpixeldungeon.items.Bonk;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Heap;
@@ -334,6 +335,8 @@ public class ShopRoom extends SpecialRoom {
 		rare.cursedKnown = true;
 		rare.levelKnown = true;
 		if (!Dungeon.isChallenged(Challenges.NO_HERBALISM)) itemsToSpawn.add( rare );
+
+		if (itemsToSpawn.size() < 63) itemsToSpawn.add(new Alchemize().quantity(Random.IntRange(2, 3)));
 
 		//hard limit is 63 items + 1 shopkeeper, as shops can't be bigger than 8x8=64 internally
 		if (itemsToSpawn.size() > 63)

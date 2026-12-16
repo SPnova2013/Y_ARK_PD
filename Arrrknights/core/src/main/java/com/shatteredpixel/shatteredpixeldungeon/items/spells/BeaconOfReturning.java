@@ -201,14 +201,20 @@ public class BeaconOfReturning extends Spell {
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfPassage.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfPassage.class};
+			inQuantity = new int[]{1};
 			
-			cost = 10;
+			cost = 12;
 			
 			output = BeaconOfReturning.class;
 			outQuantity = 5;
 		}
 		
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity / 5;
+	}
+
 }

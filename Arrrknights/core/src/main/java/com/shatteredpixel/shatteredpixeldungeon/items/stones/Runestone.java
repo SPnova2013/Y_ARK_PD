@@ -81,4 +81,10 @@ public abstract class Runestone extends Item {
 			return "";
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return 3 * quantity;
+	}
+
 }

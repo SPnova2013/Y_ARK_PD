@@ -25,11 +25,9 @@ import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.journal.Notes;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.AlchemyScene;
 
-public class Alchemy extends Blob implements AlchemyScene.AlchemyProvider {
+public class Alchemy extends Blob {
 
-	protected int pos;
 	
 	@Override
 	protected void evolve() {
@@ -54,17 +52,13 @@ public class Alchemy extends Blob implements AlchemyScene.AlchemyProvider {
 		emitter.start( Speck.factory( Speck.BUBBLE ), 0.33f, 0 );
 	}
 	
-	public static int alchPos;
-	
-	//1 volume is kept in reserve
-	
-	@Override
-	public int getEnergy() {
-		return Math.max(0, cur[alchPos] - 1);
-	}
-	
-	@Override
-	public void spendEnergy(int reduction) {
-		cur[alchPos] = Math.max(1, cur[alchPos] - reduction);
+	// Old saves stored one marker plus the remaining energy at each pot.
+	public void collectLegacyEnergy(int cell) {
+		if (cur != null && cur[cell] > 1) {
+			int remaining = cur[cell] - 1;
+			cur[cell] = 1;
+			volume -= remaining;
+			Dungeon.energy += remaining;
+		}
 	}
 }

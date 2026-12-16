@@ -37,7 +37,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.exotic.ExoticScroll;
 import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
-import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.Random;
 import com.watabou.utils.Reflection;
@@ -90,7 +89,7 @@ public class ArcaneCatalyst extends Spell {
 			boolean scroll = false;
 			boolean secondary = false;
 			for (Item i : ingredients){
-				if (i instanceof Plant.Seed || i instanceof Runestone){
+				if (i instanceof Runestone){
 					secondary = true;
 					//if it is a regular or exotic potion
 				} else if (ExoticScroll.regToExo.containsKey(i.getClass())
@@ -104,12 +103,6 @@ public class ArcaneCatalyst extends Spell {
 		
 		@Override
 		public int cost(ArrayList<Item> ingredients) {
-			for (Item i : ingredients){
-				if (i instanceof Plant.Seed){
-					return 2;
-				} else if (i instanceof Runestone){
-					return 1; }
-			}
 			return 1;
 		}
 		
@@ -128,4 +121,10 @@ public class ArcaneCatalyst extends Spell {
 			return new ArcaneCatalyst();
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return Recipe.CATALYST_ENERGY * quantity;
+	}
+
 }

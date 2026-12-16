@@ -430,4 +430,10 @@ public abstract class Scroll extends Item {
 			}
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return 6 * quantity;
+	}
+
 }

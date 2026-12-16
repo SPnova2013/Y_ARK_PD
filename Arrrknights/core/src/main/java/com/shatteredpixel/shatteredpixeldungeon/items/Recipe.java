@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.TomorrowRogueNight;
 import com.shatteredpixel.shatteredpixeldungeon.items.artifacts.AlchemistsToolkit;
+import com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag;
 import com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.Blandfruit;
 import com.shatteredpixel.shatteredpixeldungeon.items.food.MeatPie;
@@ -86,6 +87,9 @@ import com.watabou.utils.Reflection;
 import java.util.ArrayList;
 
 public abstract class Recipe {
+
+    // Legacy catalysts now have the same energy value as unstable brews and spells.
+    public static final int CATALYST_ENERGY = 8;
 
     public abstract boolean testIngredients(ArrayList<Item> ingredients);
 
@@ -189,65 +193,64 @@ public abstract class Recipe {
     // Static members
     //*******
 
-    private static Recipe[] oneIngredientRecipes = new Recipe[]{
-            new AlchemistsToolkit.upgradeKit(),
+    private static final Recipe[] oneIngredientRecipes = new Recipe[]{
+            new StaffKit.Recipe(),
+            new InstantRecharge.Recipe(),
+            new ForceCatalyst.Recipe(),
+            new ExoticPotion.PotionToExotic(),
+            new ExoticScroll.ScrollToExotic(),
+            new MagicalInfusion.Recipe(),
+            new BlizzardBrew.Recipe(),
+            new InfernalBrew.Recipe(),
+            new ShockingBrew.Recipe(),
+            new ElixirOfDragonsBlood.Recipe(),
+            new ElixirOfIcyTouch.Recipe(),
+            new ElixirOfMight.Recipe(),
+            new ElixirOfToxicEssence.Recipe(),
+            new AquaBlast.Recipe(),
+            new BeaconOfReturning.Recipe(),
+            new CurseSolidifying.Recipe(),
+            new FeatherFall.Recipe(),
+            new PhaseShift.Recipe(),
+            new Recycle.Recipe(),
             new Scroll.ScrollToStone(),
             new StewedMeat.oneMeat(),
             new SmokeEgg.Recipe()
     };
 
-    private static Recipe[] twoIngredientRecipes = new Recipe[]{
+    private static final Recipe[] twoIngredientRecipes = new Recipe[]{
             new Blandfruit.CookFruit(),
             new Bomb.EnhanceBomb(),
             new AlchemicalCatalyst.Recipe(),
             new ArcaneCatalyst.Recipe(),
             new ElixirOfArcaneArmor.Recipe(),
             new ElixirOfAquaticRejuvenation.Recipe(),
-            new ElixirOfDragonsBlood.Recipe(),
-            new ElixirOfIcyTouch.Recipe(),
-            new ElixirOfMight.Recipe(),
             new ElixirOfHoneyedHealing.Recipe(),
-            new ElixirOfToxicEssence.Recipe(),
             new ElixirsOfSoulBreak.Recipe(),
-            new BlizzardBrew.Recipe(),
-            new InfernalBrew.Recipe(),
-            new ShockingBrew.Recipe(),
             new CausticBrew.Recipe(),
             new Alchemize.Recipe(),
-            new AquaBlast.Recipe(),
-            new BeaconOfReturning.Recipe(),
             new CurseInfusion.Recipe(),
-            new CurseSolidifying.Recipe(),
-            new FeatherFall.Recipe(),
-            new MagicalInfusion.Recipe(),
             new MagicalArmord.Recipe(),
-            new PhaseShift.Recipe(),
             new ReclaimTrap.Recipe(),
-            new Recycle.Recipe(),
             new WildEnergy.Recipe(),
             new StewedMeat.twoMeat(),
             // 명픽던 추가
-            new StaffKit.Recipe(),
             new ScrollOfWarp.Recipe(),
             new NormalMagazine.Recipe(),
             new UpMagazine.Recipe(),
             new HoneyBread.Recipe(),
             new WeaponTransform.Recipe(),
             new OathofFire.Recipe(),
-            new ForceCatalyst.Recipe(),
             new ChaosCatalyst.Recipe(),
             new FRY_EGG.Recipe(),
             new FRY_GAMZA.Recipe(),
             new SaltBlast.Recipe(),
             new BlastSpell.Recipe(),
-            new InstantRecharge.Recipe(),
             new PortableCover.Recipe(),
     };
 
-    private static Recipe[] threeIngredientRecipes = new Recipe[]{
+    private static final Recipe[] threeIngredientRecipes = new Recipe[]{
             new Potion.SeedToPotion(),
-            new ExoticPotion.PotionToExotic(),
-            new ExoticScroll.ScrollToExotic(),
             new StewedMeat.threeMeat(),
             new MeatPie.Recipe(),
             new Sandvich.Recipe(),
@@ -262,35 +265,47 @@ public abstract class Recipe {
             new BadgeOfCharger.Recipe()
     };
 
-    public static Recipe findRecipe(ArrayList<Item> ingredients) {
-
-        if (ingredients.size() == 1) {
-            for (Recipe recipe : oneIngredientRecipes) {
-                if (recipe.testIngredients(ingredients)) {
-                    return recipe;
-                }
-            }
-
-        } else if (ingredients.size() == 2) {
-            for (Recipe recipe : twoIngredientRecipes) {
-                if (recipe.testIngredients(ingredients)) {
-                    return recipe;
-                }
-            }
-
-        } else if (ingredients.size() == 3) {
-            for (Recipe recipe : threeIngredientRecipes) {
-                if (recipe.testIngredients(ingredients)) {
-                    return recipe;
-                }
-            }
+    public static ArrayList<Recipe> findRecipes(ArrayList<Item> ingredients) {
+        ArrayList<Recipe> matches = new ArrayList<>();
+        Recipe[] candidates;
+        switch (ingredients.size()) {
+            case 1: candidates = oneIngredientRecipes; break;
+            case 2: candidates = twoIngredientRecipes; break;
+            case 3: candidates = threeIngredientRecipes; break;
+            default: return matches;
         }
+        for (Recipe recipe : candidates) {
+            if (recipe.testIngredients(ingredients)) matches.add(recipe);
+        }
+        return matches;
+    }
 
-        return null;
+    // The previous craft records one item per slot, including duplicate ingredients.
+    // Reserve the entire set before removing anything from the backpack.
+    public static ArrayList<Item> repeatIngredients(ArrayList<Item> previous, Bag backpack) {
+        ArrayList<Item> found = new ArrayList<>();
+        for (Item ingredient : previous) {
+            Item match = null;
+            for (Item candidate : backpack) {
+                if (!ingredient.isSimilar(candidate) || !usableInRecipe(candidate)) continue;
+                int reserved = 0;
+                for (Item item : found) {
+                    if (candidate == item) reserved++;
+                }
+                if (reserved < candidate.quantity()) {
+                    match = candidate;
+                    break;
+                }
+            }
+            if (match == null) return null;
+            found.add(match);
+        }
+        return found;
     }
 
     public static boolean usableInRecipe(Item item) {
-        if ((item instanceof  NormalMagazine)) return true;
+        if (item instanceof AlchemistsToolkit) return false;
+        if (item instanceof NormalMagazine) return true;
         return !item.isEquipped(Dungeon.hero);
     }
 }

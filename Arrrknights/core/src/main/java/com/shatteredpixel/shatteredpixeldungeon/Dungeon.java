@@ -213,6 +213,7 @@ public class Dungeon {
 	public static int depth;
 	public static int roundedDepth;
 	public static int gold;
+	public static int energy;
 	public static int guardquest;
 	public static int acequest;
 	public static int cautusquset;
@@ -291,6 +292,7 @@ public class Dungeon {
 		depth = 0; //@
 		roundedDepth = 0; //@
 		gold = 0;
+		energy = 0;
 		cautusquset = -1;
 		guardquest = -1;
 		acequest = -1;
@@ -699,6 +701,7 @@ public class Dungeon {
 			bundle.put( MOBS_TO_HONOR, mobsToHonor );
 			bundle.put( HERO, hero );
 			bundle.put( GOLD, gold );
+			bundle.put( "energy", energy );
 			bundle.put( DEPTH, depth );
 			bundle.put( cautus, cautusquset);
 			bundle.put( GUARD_Q, guardquest);
@@ -885,6 +888,7 @@ public class Dungeon {
 		hero = (Hero)bundle.get( HERO );
 		
 		gold = bundle.getInt( GOLD );
+		energy = bundle.getInt( "energy" );
 		depth = bundle.getInt( DEPTH );
 
 		guardquest = bundle.getInt(GUARD_Q);

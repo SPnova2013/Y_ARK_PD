@@ -139,12 +139,17 @@ public class ReclaimTrap extends TargetedSpell {
 			inputs =  new Class[]{ScrollOfMagicMapping.class, MetalShard.class};
 			inQuantity = new int[]{1, 1};
 			
-			cost = 6;
+			cost = 8;
 			
 			output = ReclaimTrap.class;
-			outQuantity = 3;
+			outQuantity = 5;
 		}
 		
 	}
-	
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity / 5;
+	}
+
 }

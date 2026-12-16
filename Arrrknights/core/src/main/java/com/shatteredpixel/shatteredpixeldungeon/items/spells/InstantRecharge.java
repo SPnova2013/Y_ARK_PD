@@ -3,7 +3,6 @@ package com.shatteredpixel.shatteredpixeldungeon.items.spells;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.AlchemicalCatalyst;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
@@ -46,27 +45,19 @@ public class InstantRecharge extends Spell {
 
         @Override
         public boolean testIngredients(ArrayList<Item> ingredients) {
-            boolean wand = false;
-            boolean al = false;
-            for (Item i : ingredients){
-                if (i instanceof Wand){
-                    wand = true;
-                    //if it is a regular or exotic potion
-                } else if (i instanceof AlchemicalCatalyst) {
-                    al = true;
-                }
-            }
-
-            return wand && al;
+            if (ingredients.size() != 1) return false;
+            Item item = ingredients.get(0);
+            return item instanceof Wand;
         }
 
         @Override
         public int cost(ArrayList<Item> ingredients) {
-            return 5;
+            return 5 + CATALYST_ENERGY;
         }
 
         @Override
         public Item brew(ArrayList<Item> ingredients) {
+            if (!testIngredients(ingredients)) return null;
 
             for (Item i : ingredients){
                 i.quantity(i.quantity()-1);

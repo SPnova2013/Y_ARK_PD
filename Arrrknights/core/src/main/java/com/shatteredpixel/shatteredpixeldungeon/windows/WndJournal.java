@@ -350,6 +350,7 @@ public class WndJournal extends WndTabbed {
 					}
 				};
 				if (Document.ALCHEMY_GUIDE.hasPage(i)) {
+					if (currentPageIdx == -1) currentPageIdx = i;
 					pageButtons[i].icon(new ItemSprite(ItemSpriteSheet.SOMETHING + spriteIndexes[i], null));
 				} else {
 					pageButtons[i].icon(new ItemSprite(ItemSpriteSheet.SOMETHING, null));
@@ -411,7 +412,15 @@ public class WndJournal extends WndTabbed {
 				}
 			}
 			
-			if (currentPageIdx == -1){
+			if (currentPageIdx == -1) {
+				Component content = list.content();
+				content.clear();
+				body.maxWidth((int)width() - 8);
+				body.text(Messages.get(AlchemyTab.class, "empty"));
+				body.setPos(4, 6);
+				content.add(body);
+				content.setSize(width(), body.bottom());
+				list.setSize(list.width(), list.height());
 				return;
 			}
 			
@@ -452,8 +461,8 @@ public class WndJournal extends WndTabbed {
 				w = 0;
 				while(!toAdd.isEmpty() && toAdd.get(0) != null
 						&& w + toAdd.get(0).width() <= width()){
+					w += toAdd.get(0).width();
 					toAddThisRow.add(toAdd.remove(0));
-					w += toAddThisRow.get(0).width();
 				}
 				
 				float spacing = (width() - w)/(toAddThisRow.size() + 1);

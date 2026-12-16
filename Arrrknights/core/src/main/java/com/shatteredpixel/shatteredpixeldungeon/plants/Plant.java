@@ -209,7 +209,12 @@ public abstract class Plant implements Bundlable {
 		public boolean isIdentified() {
 			return true;
 		}
-		
+
+		@Override
+		public int energyVal() {
+			return 2 * quantity;
+		}
+
 		@Override
 		public int value() {
 			return 10 * quantity;

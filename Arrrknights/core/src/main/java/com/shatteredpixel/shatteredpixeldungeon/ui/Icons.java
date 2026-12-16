@@ -21,7 +21,11 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.ui;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.watabou.gltextures.SmartTexture;
+import com.watabou.gltextures.TextureCache;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.watabou.noosa.Image;
@@ -133,7 +137,10 @@ public enum Icons {
 	POTION,
 	STONE,
 	SCROLL,
-	BOMB;
+	BOMB,
+	DISMISS,
+	PLUS,
+	REPEAT,;
 
 
 
@@ -437,6 +444,15 @@ public enum Icons {
 			case BOMB:
 				icon.frame(icon.texture.uvRect(86, 168, 105, 189));
 				break;
+			case DISMISS:
+				icon.frame(icon.texture.uvRect(0, 240, 15, 255));
+				break;
+			case PLUS:
+				icon.frame(icon.texture.uvRect(16, 240, 31, 255));
+				break;
+			case REPEAT:
+				icon.frame(icon.texture.uvRect(32, 240, 47, 255));
+				break;
 		}
 		return icon;
 	}
@@ -466,5 +482,36 @@ public enum Icons {
 		default:
 			return get(WARRIOR);
 		}
+	}
+
+	// Optional two-frame sheet, 11x11 per icon. Keep the controls usable without custom art.
+	private static Image alchemyControl(Icons type) {
+		String path = Assets.Interfaces.ALCHEMY_CONTROLS;
+		if (!TextureCache.contains(path) && !Gdx.files.internal(path).exists()) {
+			Pixmap icons = new Pixmap(22, 11, Pixmap.Format.RGBA8888);
+			icons.setColor(0x55DDFFFF);
+			icons.fillRectangle(4, 1, 3, 9);
+			icons.fillRectangle(1, 4, 9, 3);
+			String[] repeat = {
+				"   ####  # ",
+				"  ###### # ",
+				" ##    ### ",
+				"##     ### ",
+				"##    #### ",
+				"##         ",
+				"##       ##",
+				" ##     ## ",
+				"  ##   ### ",
+				"   ######  ",
+				"    ####   "
+			};
+			for (int y = 0; y < repeat.length; y++) {
+				for (int x = 0; x < 11; x++) {
+					if (repeat[y].charAt(x) == '#') icons.drawPixel(11 + x, y, 0xFFDD66FF);
+				}
+			}
+			TextureCache.add(path, new SmartTexture(icons));
+		}
+		return new Image(path, type == PLUS ? 0 : 11, 0, 11, 11);
 	}
 }

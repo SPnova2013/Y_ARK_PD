@@ -78,3 +78,10 @@ dependencies {
     implementation project(':services:updates:githubUpdates')
     implementation project(':services:news:shatteredNews')
 }
+
+tasks.register('alchemyChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass.set('AlchemyChecks')
+}
+check.dependsOn alchemyChecks

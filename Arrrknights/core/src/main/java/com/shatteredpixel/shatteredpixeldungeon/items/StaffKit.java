@@ -4,7 +4,6 @@ import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.quest.MetalShard;
-import com.shatteredpixel.shatteredpixeldungeon.items.spells.ArcaneCatalyst;
 import com.shatteredpixel.shatteredpixeldungeon.items.wands.Wand;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MagesStaff;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
@@ -97,27 +96,19 @@ public class StaffKit extends Item {
 
         @Override
         public boolean testIngredients(ArrayList<Item> ingredients) {
-            boolean shard = false;
-            boolean arcne = false;
-            for (Item i : ingredients){
-                if (i instanceof MetalShard || i instanceof Wand){
-                    shard = true;
-                    //if it is a regular or exotic potion
-                } else if (i instanceof ArcaneCatalyst) {
-                    arcne = true;
-                }
-            }
-
-            return shard && arcne;
+            if (ingredients.size() != 1) return false;
+            Item item = ingredients.get(0);
+            return item instanceof MetalShard || item instanceof Wand;
         }
 
         @Override
         public int cost(ArrayList<Item> ingredients) {
-            return 15;
+            return 15 + CATALYST_ENERGY;
         }
 
         @Override
         public Item brew(ArrayList<Item> ingredients) {
+            if (!testIngredients(ingredients)) return null;
 
             for (Item i : ingredients){
                 i.quantity(i.quantity()-1);

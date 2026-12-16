@@ -23,6 +23,7 @@ package com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Alchemy;
+import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -63,7 +64,13 @@ public class LaboratoryRoom extends SpecialRoom {
 		Painter.set( level, pot, Terrain.ALCHEMY );
 		
 		int chapter = 1 + Dungeon.depth/5;
-		Blob.seed( pot.x + level.width() * pot.y, 1 + chapter*10 + Random.NormalIntRange(0, 10), Alchemy.class, level );
+		Blob.seed( pot.x + level.width() * pot.y, 1, Alchemy.class, level );
+		int crystalPos;
+		do {
+			crystalPos = level.pointToCell(random());
+		} while (level.map[crystalPos] != Terrain.EMPTY_SP || level.heaps.get(crystalPos) != null);
+		level.drop(new EnergyCrystal().quantity(5), crystalPos);
+
 		
 		int n = Random.NormalIntRange( 1, 3 );
 		for (int i=0; i < n; i++) {
@@ -108,15 +115,20 @@ public class LaboratoryRoom extends SpecialRoom {
 			//for each chapter ahead of the target chapter, drop 1 additional page
 			int pagesToDrop = Math.min(missingPages.size(), (chapter - chapterTarget) + 1);
 			
+			// A small lab can run out of empty cells after placing the crystals and eggs.
+			ArrayList<Integer> freeCells = new ArrayList<>();
+			for (int y = top + 1; y < bottom; y++) {
+				for (int x = left + 1; x < right; x++) {
+					int cell = x + y * level.width();
+					if (level.map[cell] == Terrain.EMPTY_SP && level.heaps.get(cell) == null) {
+						freeCells.add(cell);
+					}
+				}
+			}
 			for (int i = 0; i < pagesToDrop; i++) {
 				AlchemyPage p = new AlchemyPage();
 				p.page(missingPages.remove(0));
-				int pos;
-				do {
-					pos = level.pointToCell(random());
-				} while (
-						level.map[pos] != Terrain.EMPTY_SP ||
-								level.heaps.get(pos) != null);
+				int pos = freeCells.isEmpty() ? crystalPos : freeCells.remove(Random.Int(freeCells.size()));
 				level.drop(p, pos);
 			}
 		}

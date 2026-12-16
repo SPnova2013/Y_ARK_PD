@@ -37,7 +37,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfParalyticG
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfPurity;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfStrength;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfToxicGas;
-import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -125,23 +124,12 @@ public class ExoticPotion extends Potion {
 		
 		@Override
 		public boolean testIngredients(ArrayList<Item> ingredients) {
-			int s = 0;
-			Potion p = null;
-			
-			for (Item i : ingredients){
-				if (i instanceof Plant.Seed){
-					s++;
-				} else if (regToExo.containsKey(i.getClass())) {
-					p = (Potion)i;
-				}
-			}
-			
-			return p != null && s == 2;
+			return ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass());
 		}
 		
 		@Override
 		public int cost(ArrayList<Item> ingredients) {
-			return 0;
+			return 4;
 		}
 		
 		@Override
@@ -168,4 +156,11 @@ public class ExoticPotion extends Potion {
 			
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return exoToReg.containsKey(getClass())
+				? (Reflection.newInstance(exoToReg.get(getClass())).energyVal() + 4) * quantity : super.energyVal();
+	}
+
 }

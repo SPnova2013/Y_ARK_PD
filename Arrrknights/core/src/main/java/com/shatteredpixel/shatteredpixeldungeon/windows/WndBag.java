@@ -28,6 +28,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
+import com.shatteredpixel.shatteredpixeldungeon.items.spells.Alchemize;
+import com.shatteredpixel.shatteredpixeldungeon.items.EnergyCrystal;
 import com.shatteredpixel.shatteredpixeldungeon.items.AnnihilationGear;
 import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
@@ -78,6 +80,7 @@ import com.watabou.input.KeyEvent;
 import com.watabou.noosa.BitmapText;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
+import com.watabou.noosa.Gizmo;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
 
@@ -110,6 +113,8 @@ public class WndBag extends WndTabbed {
 		EQUIPMENT,
 		TRANMSUTABLE,
 		ALCHEMY,
+		ENERGIZE,
+		ALCHEMIZE,
 		RECYCLABLE,
 		NOT_EQUIPPED,
 		ALCHEMYKIT_ONLY,
@@ -250,11 +255,30 @@ public class WndBag extends WndTabbed {
 		amt.y = (TITLE_HEIGHT - amt.baseLine())/2f - 1;
 		PixelScene.align(amt);
 		add(amt);
+
+		float titleRight = amt.x;
+		if (Dungeon.energy > 0 && title == null) {
+			ItemSprite crystal = new ItemSprite(new EnergyCrystal());
+			crystal.scale.set(TITLE_HEIGHT / (float) ItemSpriteSheet.SIZE);
+			crystal.x = amt.x - crystal.width() - 3;
+			crystal.y = (TITLE_HEIGHT - crystal.height()) / 2f - 1;
+			PixelScene.align(crystal);
+			add(crystal);
+
+			BitmapText energy = new BitmapText(Integer.toString(Dungeon.energy), PixelScene.pixelFont);
+			energy.hardlight(0x44CCFF);
+			energy.measure();
+			energy.x = crystal.x - energy.width() - 1;
+			energy.y = amt.y;
+			PixelScene.align(energy);
+			add(energy);
+			titleRight = energy.x;
+		}
 		
 		RenderedTextBlock txtTitle = PixelScene.renderTextBlock(
 				title != null ? Messages.titleCase(title) : Messages.titleCase( bag.name() ), 8 );
 		txtTitle.hardlight( TITLE_COLOR );
-		txtTitle.maxWidth( (int)amt.x - 2 );
+		txtTitle.maxWidth( (int)titleRight - 2 );
 		txtTitle.setPos(
 				1,
 				(TITLE_HEIGHT - txtTitle.height()) / 2f - 1
@@ -297,6 +321,18 @@ public class WndBag extends WndTabbed {
 		}
 	}
 	
+	// Keep the current window and its selected tab while stacks shrink or disappear.
+	private void refreshItems() {
+		for (Gizmo child : members.toArray(new Gizmo[0])) {
+			if (child instanceof ItemButton) {
+				child.remove();
+				child.destroy();
+			}
+		}
+		count = col = row = 0;
+		placeItems(lastBag);
+	}
+
 	protected void placeItem( final Item item ) {
 
 		count++;
@@ -482,6 +518,9 @@ public class WndBag extends WndTabbed {
 						mode == Mode.INTUITIONABLE && StoneOfIntuition.isIntuitionable(item) ||
 						mode == Mode.EQUIPMENT && (item instanceof EquipableItem || item instanceof Wand) ||
 						mode == Mode.ALCHEMY && Recipe.usableInRecipe(item) ||
+						mode == Mode.ENERGIZE && item.energyVal() > 0 ||
+						mode == Mode.ALCHEMIZE && !(item instanceof Alchemize) &&
+								(item.energyVal() > 0 || Shopkeeper.willBuyItem(item)) ||
 						mode == Mode.TRANMSUTABLE && ScrollOfTransmutation.canTransmute(item) ||
 						mode == Mode.NOT_EQUIPPED && !item.isEquipped(Dungeon.hero) ||
 						mode == Mode.RECYCLABLE && Recycle.isRecyclable(item) ||
@@ -524,8 +563,13 @@ public class WndBag extends WndTabbed {
 
 				hide();
 
+			} else if (mode == Mode.ENERGIZE) {
+				Game.scene().addToFront(new WndEnergizeItem(item, null, () -> {
+					refreshItems();
+					if (listener != null) listener.onSelect(item);
+				}));
 			} else if (listener != null) {
-				
+
 				hide();
 				listener.onSelect( item );
 				

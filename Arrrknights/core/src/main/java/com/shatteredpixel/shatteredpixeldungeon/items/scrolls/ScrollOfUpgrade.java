@@ -157,4 +157,10 @@ public class ScrollOfUpgrade extends InventoryScroll {
 	public int energyVal() {
 		return isKnown() ? 10 * quantity : super.energyVal();
 	}*/
+
+	@Override
+	public int energyVal() {
+		return isKnown() ? 10 * quantity : super.energyVal();
+	}
+
 }

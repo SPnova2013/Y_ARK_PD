@@ -84,15 +84,20 @@ public class PhaseShift extends TargetedSpell {
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{ScrollOfTeleportation.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{ScrollOfTeleportation.class};
+			inQuantity = new int[]{1};
 			
-			cost = 6;
+			cost = 10;
 			
 			output = PhaseShift.class;
-			outQuantity = 8;
+			outQuantity = 6;
 		}
 		
 	}
-	
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity / 6;
+	}
+
 }

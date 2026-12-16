@@ -65,14 +65,20 @@ public class FeatherFall extends Spell {
 	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
 		
 		{
-			inputs =  new Class[]{PotionOfLevitation.class, ArcaneCatalyst.class};
-			inQuantity = new int[]{1, 1};
+			inputs =  new Class[]{PotionOfLevitation.class};
+			inQuantity = new int[]{1};
 			
-			cost = 6;
+			cost = 10;
 			
 			output = FeatherFall.class;
-			outQuantity = 2;
+			outQuantity = 1;
 		}
 		
 	}
+
+	@Override
+	public int energyVal() {
+		return 12 * quantity;
+	}
+
 }

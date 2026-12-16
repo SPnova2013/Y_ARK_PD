@@ -37,7 +37,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTerror;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTransmutation;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfWarp;
-import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.watabou.utils.Reflection;
 
 import java.util.ArrayList;
@@ -121,23 +120,12 @@ public abstract class ExoticScroll extends Scroll {
 		
 		@Override
 		public boolean testIngredients(ArrayList<Item> ingredients) {
-			int r = 0;
-			Scroll s = null;
-			
-			for (Item i : ingredients){
-				if (i instanceof Runestone){
-					r++;
-				} else if (regToExo.containsKey(i.getClass())) {
-					s = (Scroll)i;
-				}
-			}
-			
-			return s != null && r == 2;
+			return ingredients.size() == 1 && regToExo.containsKey(ingredients.get(0).getClass());
 		}
 		
 		@Override
 		public int cost(ArrayList<Item> ingredients) {
-			return 0;
+			return 6;
 		}
 		
 		@Override
@@ -164,4 +152,11 @@ public abstract class ExoticScroll extends Scroll {
 			
 		}
 	}
+
+	@Override
+	public int energyVal() {
+		return exoToReg.containsKey(getClass())
+				? (Reflection.newInstance(exoToReg.get(getClass())).energyVal() + 6) * quantity : super.energyVal();
+	}
+
 }

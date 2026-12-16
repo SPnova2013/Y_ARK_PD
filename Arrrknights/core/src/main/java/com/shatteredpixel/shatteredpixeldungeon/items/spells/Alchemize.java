@@ -21,59 +21,76 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.items.spells;
 
-import com.shatteredpixel.shatteredpixeldungeon.TomorrowRogueNight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
-import com.shatteredpixel.shatteredpixeldungeon.items.potions.AlchemicalCatalyst;
+import com.shatteredpixel.shatteredpixeldungeon.items.Item;
+import com.shatteredpixel.shatteredpixeldungeon.items.stones.Runestone;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.AlchemyScene;
+import com.shatteredpixel.shatteredpixeldungeon.plants.Plant;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
-import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndEnergizeItem;
 
-public class Alchemize extends Spell implements AlchemyScene.AlchemyProvider {
-	
+import java.util.ArrayList;
+
+public class Alchemize extends Spell {
+
 	{
 		image = ItemSpriteSheet.ALCHEMIZE;
 	}
-	
+
 	@Override
 	protected void onCast(Hero hero) {
-		if (hero.visibleEnemies() > hero.mindVisionEnemies.size()) {
-			GLog.i( Messages.get(this, "enemy_near") );
-			return;
-		}
-		detach( curUser.belongings.backpack );
-		updateQuickslot();
-		AlchemyScene.setProvider(this);
-		TomorrowRogueNight.switchScene(AlchemyScene.class);
+		GameScene.selectItem(item -> {
+			if (item != null) GameScene.show(new WndEnergizeItem(item, this, null));
+		}, WndBag.Mode.ALCHEMIZE, Messages.get(this, "prompt"));
 	}
-	
-	@Override
-	public int getEnergy() {
-		return 4;
-	}
-	
-	@Override
-	public void spendEnergy(int reduction) {
-		//do nothing
-	}
-	
+
 	@Override
 	public int value() {
-		//prices of ingredients, divided by output quantity
-		return Math.round(quantity * ((40 + 40) / 4f));
+		return 20 * quantity / Recipe.OUT_QUANTITY;
 	}
-	
-	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
-		
-		{
-			inputs =  new Class[]{ArcaneCatalyst.class, AlchemicalCatalyst.class};
-			inQuantity = new int[]{1, 1};
-			
-			cost = 16;
-			
-			output = Alchemize.class;
-			outQuantity = 4;
+
+	@Override
+	public int energyVal() {
+		return 4 * quantity / Recipe.OUT_QUANTITY;
+	}
+
+	public static class Recipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe {
+
+		public static final int OUT_QUANTITY = 8;
+
+		@Override
+		public boolean testIngredients(ArrayList<Item> ingredients) {
+			if (ingredients.size() != 2) return false;
+
+			if (ingredients.get(0) instanceof Plant.Seed && ingredients.get(1) instanceof Runestone){
+				return true;
+			}
+
+			if (ingredients.get(0) instanceof Runestone && ingredients.get(1) instanceof Plant.Seed){
+				return true;
+			}
+
+			return false;
 		}
-		
+
+		@Override
+		public int cost(ArrayList<Item> ingredients) {
+			return 2;
+		}
+
+		@Override
+		public Item brew(ArrayList<Item> ingredients) {
+			if (!testIngredients(ingredients)) return null;
+			ingredients.get(0).quantity(ingredients.get(0).quantity()-1);
+			ingredients.get(1).quantity(ingredients.get(1).quantity()-1);
+			return sampleOutput(null);
+		}
+
+		@Override
+		public Item sampleOutput(ArrayList<Item> ingredients) {
+			return new Alchemize().quantity(OUT_QUANTITY);
+		}
 	}
 }
