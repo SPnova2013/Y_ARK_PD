@@ -60,6 +60,21 @@ public class SanktaBet extends MeleeWeapon {
     }
 
     @Override
+    public String defaultAction() {
+        return AC_RE;
+    }
+    @Override
+    public String statusBottom() {
+        if (!isIdentified() || cursed) return null;
+        if (isEquipped(Dungeon.hero)
+                && Dungeon.hero.buff(Charger.class) != null) {
+            Charger buff = Dungeon.hero.buff(Charger.class);
+            return String.valueOf(buff.charges);
+        } else {
+            return super.status();
+        }
+    }
+    @Override
     protected void duelistAbility(Hero hero, Integer target) {
         if (target == null || target == hero.pos) {
             return;

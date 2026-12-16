@@ -329,7 +329,11 @@ public class KollamSword extends MeleeWeapon {
 
     @Override
     public String status() {
-        if (chargeCap == 100)
+        if (isEquipped(Dungeon.hero)
+                && Dungeon.hero.buff(Charger.class) != null) {
+            Charger buff = Dungeon.hero.buff(Charger.class);
+            return buff.charges  + "/" + buff.chargeCap();
+        } else if (chargeCap == 100)
             return Messages.format("%d%%", charge);
         return null;
     }

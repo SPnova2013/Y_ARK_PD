@@ -19,7 +19,7 @@ import java.util.ArrayList;
 public class AgniOfNila extends Mob {
 
     //how many turns it burns for
-    public static final int LIFETIME = 50;
+    public static final int LIFETIME = 100;
 
     {
         spriteClass = AgniOfNilaSprite.class;
