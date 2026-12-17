@@ -251,8 +251,29 @@ public class TimekeepersHourglass extends Artifact {
 			type = buffType.POSITIVE;
 		}
 
+		//set when this buff is reconstructed from a save, so the first attach on load
+		//only re-registers the buff without replaying its activation effects
+		private boolean restored = false;
+
+		@Override
+		public void restoreFromBundle(Bundle bundle) {
+			super.restoreFromBundle(bundle);
+			restored = true;
+		}
+
 		@Override
 		public boolean attachTo(Char target) {
+
+			if (restored) {
+				restored = false;
+				if (super.attachTo(target)) {
+					target.invisible++;
+					updateQuickslot();
+					return true;
+				} else {
+					return false;
+				}
+			}
 
 			if (super.attachTo(target)) {
 
