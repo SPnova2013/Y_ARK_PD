@@ -65,6 +65,13 @@ public class WintersScar extends MeleeWeapon {
         return info;
     }
 
+    @Override
+    public String abilityInfo() {
+        int dmgBoost = augment.damageFactor(10 + 3*buffedLvl());
+        return Messages.get(this, "ability_desc",
+                augment.damageFactor(min()) + dmgBoost,
+                augment.damageFactor(max()) + dmgBoost);
+    }
 
     @Override
     protected void duelistAbility(Hero hero, Integer target) {
