@@ -808,7 +808,7 @@ public class MeleeWeapon extends Weapon {
 			Dungeon.hero.sprite.operate(Dungeon.hero.pos);
 			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
 
-			Dungeon.quickslot.followWeapon( Dungeon.hero.belongings.secondWep, Dungeon.hero.belongings.weapon );
+			Dungeon.quickslot.swapWeapons(temp, Dungeon.hero.belongings.weapon);
 
 			ActionIndicator.setAction(this);
 			Item.updateQuickslot();

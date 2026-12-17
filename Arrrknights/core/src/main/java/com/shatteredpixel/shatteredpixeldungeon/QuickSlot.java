@@ -112,6 +112,16 @@ public class QuickSlot {
 		}
 	}
 
+	// Each shortcut follows its hand. setSlot would clear the other weapon's shortcut.
+	public void swapWeapons(Item primary, Item secondary) {
+		if (primary == null || secondary == null || primary == secondary) return;
+
+		int mainSlot = getSlot(primary);
+		int offSlot = getSlot(secondary);
+		if (mainSlot != -1) slots[mainSlot] = secondary;
+		if (offSlot != -1) slots[offSlot] = primary;
+	}
+
 	public void replacePlaceholder(Item item){
 		for (int i = 0; i < SIZE; i++)
 			if (isPlaceholder(i) && item.isSimilar(getItem(i)))
