@@ -115,7 +115,8 @@ public class Food extends Item {
 			|| Dungeon.hero.hasTalent(Talent.LATENT_MEAL)
 			|| Dungeon.hero.hasTalent(Talent.INSTANT_MEAL)
 			|| Dungeon.hero.hasTalent(Talent.INSPIRATION_MEAL)
-			|| Dungeon.hero.hasTalent(Talent.FOCUSED_MEAL)){
+			|| Dungeon.hero.hasTalent(Talent.FOCUSED_MEAL)
+		){
 			return TIME_TO_EAT - 2;
 		} else {
 			return TIME_TO_EAT;
