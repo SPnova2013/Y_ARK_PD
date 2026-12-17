@@ -149,7 +149,7 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
             if (hero.sprite instanceof HeroSprite) {
                 ((HeroSprite) hero.sprite).playExtra(HeroAnimProfile.EXTRA_HAND_CANNON, cell);
             }
-        } else if (pts <= 3) {
+        } else if (pts == 2) {
             hero.busy();
             bullet.castWithCallback(hero, cell, new Callback() {
                 @Override
@@ -188,22 +188,6 @@ public class HandCannonMark extends FlavourBuff implements ActionIndicator.Actio
         }
 
         if (pts == 3) {
-            Ballistica bolt = new Ballistica(hero.pos, cell, Ballistica.STOP_SOLID);
-            int scarCount = Math.min(3, bolt.dist);
-            for (int i = 1; i <= scarCount; i++) {
-                int c = bolt.path.get(i);
-                if (!Dungeon.level.heroFOV[c] || Dungeon.level.solid[c]) {
-                    continue;
-                }
-                Char enemy = Actor.findChar(c);
-                if (enemy != null && enemy != hero && enemy.alignment == Char.Alignment.ENEMY && enemy.isAlive()) {
-                    Buff.prolong(enemy, DebuffLevitate.class, DebuffLevitate.DURATION);
-                    if (!targets.contains(enemy)) {
-                        targets.add(enemy);
-                    }
-                }
-            }
-        } else if (pts >= 4) {
             int w = Dungeon.level.width();
             int len = Dungeon.level.length();
             int hx = hero.pos % w;

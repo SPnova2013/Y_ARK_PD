@@ -295,13 +295,13 @@ public enum Talent {
 	//Irene (Duelist) T3
 	PRECISE_ASSAULT(393, 3), DEADLY_FOLLOWUP(394, 3),
 	//Irene T3 - INQUISITOR (Champion)
-	PRINCIPLED_PRAGMATISM(395, 3), TWIN_UPGRADES(396, 3), JUDGEMENT_ANNOUNCED(397, 3),
+	PRINCIPLED_PRAGMATISM(395, 3), TWIN_UPGRADES(396, 3), SWORD_HANDGONNE(403, 3),
 	//Irene T3 - SAINT (Monk)
 	UNENCUMBERED_SPIRIT(398, 3), FLAME_CORE(399, 3), COMBINED_ENERGY(400, 3),
 	//Irene (Duelist) T4
 	ANTI_EVIL(401, 3),
 	//Irene T4 - INQUISITOR (Champion)
-	JUDGEMENT_FIRE(402, 4), SWORD_HANDGONNE(403, 4), BLAST_UNIT(404, 4),
+	JUDGEMENT_FIRE(402, 4), JUDGEMENT_ANNOUNCED(397, 4), BLAST_UNIT(404, 4),
 	;
 
 
@@ -1390,7 +1390,7 @@ public enum Talent {
 			if(subClasses == HeroSubClass.SCHOLAR)
 				Collections.addAll(tierTalents, PERCIPIENT,ALIENATION,FREQUENT_USE);
 			if(subClasses == HeroSubClass.INQUISITOR)
-				Collections.addAll(tierTalents, PRINCIPLED_PRAGMATISM, TWIN_UPGRADES, JUDGEMENT_ANNOUNCED);
+				Collections.addAll(tierTalents, PRINCIPLED_PRAGMATISM, TWIN_UPGRADES, SWORD_HANDGONNE);
 			if(subClasses == HeroSubClass.SAINT)
 				Collections.addAll(tierTalents, UNENCUMBERED_SPIRIT, FLAME_CORE, COMBINED_ENERGY);
 		}
@@ -1450,7 +1450,7 @@ public enum Talent {
 			if(subClasses == HeroSubClass.SCHOLAR)
 				Collections.addAll(tierTalents, RECYCLE_RESEARCH, SUMMONING_SPIRIT,STUDY_STEADILY);
 			if(subClasses == HeroSubClass.INQUISITOR)
-				Collections.addAll(tierTalents, JUDGEMENT_FIRE, SWORD_HANDGONNE, BLAST_UNIT);
+				Collections.addAll(tierTalents, JUDGEMENT_FIRE, JUDGEMENT_ANNOUNCED, BLAST_UNIT);
 		}
 		for (Talent talent : tierTalents){
 			talents.get(3).put(talent, 0);

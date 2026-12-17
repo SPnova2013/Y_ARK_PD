@@ -469,7 +469,7 @@ public abstract class Char extends Actor {
 						&& combinedLethality.weapon != attackKey) {
 					if ( enemy.isAlive() && enemy.alignment != alignment && !Char.hasProp(enemy, Property.BOSS)
 							&& !Char.hasProp(enemy, Property.MINIBOSS) &&
-							(enemy.HP/(float)enemy.HT) <= 0.4f*((Hero)this).pointsInTalent(Talent.JUDGEMENT_ANNOUNCED)/3f) {
+							(enemy.HP/(float)enemy.HT) <= 0.4f*((Hero)this).pointsInTalent(Talent.JUDGEMENT_ANNOUNCED)/4f) {
 						enemy.HP = 0;
 						for (Buff b : enemy.buffs(Brute.BruteRage.class)){
 							b.detach();
