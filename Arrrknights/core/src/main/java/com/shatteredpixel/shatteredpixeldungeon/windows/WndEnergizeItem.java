@@ -1,12 +1,14 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.TomorrowRogueNight;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.spells.Alchemize;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.AlchemyScene;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 import java.util.ArrayList;
 
@@ -64,6 +66,15 @@ public class WndEnergizeItem extends WndOptions {
 			if (!(action == Action.SELL_ONE ? WndTradeItem.sellOne(item) : WndTradeItem.sell(item))) return;
 		} else {
 			if (!item.energize(action == Action.ENERGY_ALL)) return;
+			if (!item.isIdentified()){
+				if (TomorrowRogueNight.scene() instanceof AlchemyScene){
+					((AlchemyScene) TomorrowRogueNight.scene()).showIdentify(item);
+				}
+				else{
+					item.identify();
+					GLog.h("你鉴定了: " + item.name());
+				}
+			}
 			AlchemyScene.playAlchemyEffect();
 		}
 		if (spell != null) spell.detach(Dungeon.hero.belongings.backpack);
