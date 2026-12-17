@@ -1015,7 +1015,10 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 
 	@Override
 	protected void updateMatrix() {
-		if(Dungeon.hero.CharSkin == Hero.HINA)shadowOffset = -1f;
+		float shadowOffset = this.shadowOffset;
+		if (Dungeon.hero != null && Dungeon.hero.CharSkin == Hero.HINA) {
+			shadowOffset = -1f;
+		}
 		super.updateMatrix();
 		Matrix.copy(matrix, shadowMatrix);
 		Matrix.translate(shadowMatrix,
