@@ -9,6 +9,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.ActionIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.SubActionIndicator;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndGameInProgress;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 import com.watabou.noosa.Game;
@@ -126,6 +127,7 @@ public final class AutoSaveManager {
             GamesInProgress.curSlot = runSlot;
             Dungeon.hero = null;
             ActionIndicator.action = null;
+            SubActionIndicator.action = null;
             InterlevelScene.mode = InterlevelScene.Mode.CONTINUE;
             TomorrowRogueNight.switchScene(InterlevelScene.class);
         } catch (Exception e) {
